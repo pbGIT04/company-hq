@@ -24,7 +24,8 @@
 Freigegebene Budgetlinien (Stand 2026-12-14):
 | Linie | Betrag | Freigegeben am | Notiz |
 |---|---|---|---|
-| – | 0 € | – | Zu Projektbeginn ist nichts freigegeben |
+| Gate 0 Vortest (API-Guthaben) | max. 60 € | 2026-12-14 | verbraucht ca. 6 USD (Stand 14.12.) |
+| Tranche 2 (Domain, Rechtsprüfung, Ads-Test) | max. 2.000 €, schrittweise | 2026-12-14 | Domain gekauft (IONOS); Anwalt erst nach Landingpage; Ads-Test max. 300 € danach |
 
 Stop-Loss: Jede Budgetlinie hat Obergrenze + Abbruchkriterium; bei Erreichen stoppt der Agent und meldet.
 

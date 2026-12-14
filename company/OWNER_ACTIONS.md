@@ -33,19 +33,20 @@ Gebündelt in drei Zeitpunkten. Nichts davon kostet in Bündel A Geld. Ich frage
 - Anleitung: 1) https://github.com/new → Name `company-hq`, **Private**, „Add a README" anhaken → Create. 2) https://github.com/apps/claude/installations/select_target → pbGIT04 → „Only select repositories" → `company-hq` → Install. 3) Im Chat „Repo da" schreiben.
 - Prüfung/Danach: Ich hänge das Repo ans Projekt an, spiegle `company/`, lege Struktur + CI an und richte den Wochenreport ein.
 
-## Bündel B – NACH Geschäftsmodellwahl, VOR erster Zahlung (ca. 2–4 Std. verteilt, Kosten s. u.)
+## Bündel B – JETZT (Gate 0 bestanden, Tranche bis 2.000 € freigegeben am 14.12.2026)
 
-Wird präzisiert, sobald das Modell feststeht. Absehbar:
+Reihenfolge ist wichtig. Gesamtzeit ca. 2 bis 3 Std., verteilt über 1 bis 2 Wochen.
 
-| # | Aufgabe | Wo | Warum nur du | Kosten (Schätzung [A]) |
+| # | Aufgabe | Wo | Zeit | Kosten |
 |---|---|---|---|---|
-| B1 | Erstgespräch Steuerberater (Rechtsform Einzelunternehmen vs. GmbH, Gewerbe, USt/OSS, Kleinunternehmerregelung, Impressumspflicht) – ich liefere die Unterlagen | Steuerberater deiner Wahl | rechtlich persönlich | ca. 150–400 € |
-| B2 | Gewerbeanmeldung bzw. Gründung | USP.gv.at (Unternehmensserviceportal) / Notar bei GmbH | Identität | EU ab 0 €; GmbH deutlich mehr |
-| B3 | Geschäftskonto | Bank deiner Wahl | KYC | 0–15 €/Monat |
-| B4 | Zahlungsanbieter-Konto (Paddle oder Stripe) inkl. Identitätsprüfung | paddle.com / stripe.com | KYC, Vertrag | keine Fixkosten; Gebühren pro Transaktion |
-| B5 | Domain registrieren + Geschäfts-E-Mail | Registrar deiner Wahl | Vertrag/Zahlung | ca. 10–20 €/Jahr Domain |
-| B6 | Anthropic-Console-Konto, API-Key mit Monatslimit, Key selbst als Umgebungsvariable eintragen | console.anthropic.com → Limits; Project settings → Cloud environment | Zahlungsmittel, Vertrag | nutzungsabhängig, Limit z. B. 50 € |
-| B7 | Startbudget freigeben (Empfehlung kommt aus Phase 5) | Chat | Geld | – |
+| B1 | Domain nennquote.com kaufen (plus nennquote.at, falls frei). Auto-Verlängerung an. | Registrar, z. B. Cloudflare Registrar (.com) bzw. ein österreichischer Registrar (.at) | 15 Min. | ca. 10 bis 40 €/Jahr |
+| B2 | Kostenloses Gespräch beim WKO-Gründerservice (Rechtsform, NeuFöG, SVS, USt). Briefing liegt bereit: product/legal/BERATER_BRIEFING.md | gruenderservice.at, Termin online | 45 bis 60 Min. | 0 € |
+| B3 | Gewerbe anmelden (Empfehlung: Einzelunternehmen, freies Gewerbe "Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik"), vorher NeuFöG-Bestätigung | usp.gv.at, mit ID Austria | 20 Min. | 0 € (keine Gebühren laut USP) |
+| B4 | Stripe-Konto mit Identitätsprüfung (erst nach B3) | stripe.com | 20 Min. | keine Fixkosten |
+| B5 | AGB, Datenschutz und Impressum prüfen lassen: zuerst kostenlos beim WKO-Rechtsservice (als Mitglied nach B3), nur falls nötig Anwalt zum Fixpreis | WKO bzw. Anwalt | 30 Min. | 0 bis 1.500 € |
+| B6 | Hosting-Konto (Vercel Hobby, Login mit GitHub) | vercel.com | 5 Min. | 0 € |
+
+Ich übernehme: Landingpage, Gratis-Audit, Rechtstexte-Entwürfe, Stripe-Einbindung im Testmodus, DNS-Anleitung.
 
 ## Bündel C – Launch (ca. 15 Min.)
 - C1: Freigabe der öffentlichen Veröffentlichung (Website, erste Marketingkanäle).

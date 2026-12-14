@@ -11,3 +11,9 @@ Format: ID · Datum · Entscheidung · Begründung · Alternativen · Stufe · r
 | D-005 | 2026-12-14 | Zahlungsabwicklung: Merchant of Record (z. B. Paddle) bevorzugt, finale Wahl nach Modellentscheidung | Übernimmt weltweite USt.-Abwicklung → minimiert Paul-Aufwand; Mehrkosten vs. Stripe (~3,5 %-Punkte) werden bei Launch gegen Steuerberaterkosten abgewogen | Stripe + Stripe Tax + OSS | 0 (Vorentscheidung) | ja | CTO |
 | D-006 | 2026-12-14 | Keine Werkzeuge vorab buchen (kein n8n, keine Zusatz-MCPs) | Erst Nutzen nachweisen | – | 0 | ja | CTO |
 | D-007 | 2026-12-14 | Betrieb auf Claude Pro auslegen: sparsame Sub-Agents, nur Wochenreport als Scheduled Task, Upgrade auf Max 5x nur bei nachgewiesenem Engpass | Paul hat Pro; Kosten minimieren | sofort Max 5x | 0 | ja | CTO |
+
+## 2026-12-14 – Gate 0 bestanden, Name Nennquote, Tranche bis 2.000 €
+- Gate 0 bestanden (knapp): 58 bis 65 % der ChatGPT-App-Nennungen auch in API-Läufen (Schwelle 50 %). Auflagen: ≥8 Läufe, Häufigkeiten statt Rangliste, Preis 49 €/Projekt. Details: research/gate0/GATE0_BERICHT.md
+- Paul hat Tranche bis 2.000 € schrittweise freigegeben (Entscheidungskarte 17:28).
+- Name: Nennquote (nennquote.com frei laut RDAP). Begründung: product/BRAND.md
+- Shopify-Nebenprojekt verworfen (gesättigt): research/gate0/NEBENPROJEKT_SHOPIFY_PRUEFUNG.md

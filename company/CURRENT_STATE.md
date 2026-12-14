@@ -1,34 +1,30 @@
 # CURRENT_STATE
 
-Zuletzt aktualisiert: 2026-12-14 09:16 UTC · von: CTO-Thread (Phase 0)
+Zuletzt aktualisiert: 2026-12-14 18:00 UTC · von: Research/CEO-Thread
 
 ## Phase
-Phase 0 abgeschlossen (v1) · Phase 1–2 läuft parallel im Research-Thread.
+Geschäftsmodell gewählt: **Nennquote**, ein GEO-Reporting für Agenturen (siehe /mnt/project-files/research/06_ENTSCHEIDUNG.md). Gate 0 bestanden (knapp). Jetzt: Vorbereitung von Landingpage und Vorverkauf (V2).
 
 ## Zahlen
 | Kennzahl | Wert |
 |---|---|
 | Umsatz gesamt | 0 € |
-| Kosten gesamt (zusätzlich zum Claude-Abo) | 0 € |
-| Gewinn gesamt | 0 € |
-| Abstand zum Ziel | 1.000.000 € |
-| Freigegebenes Budget | 0 € |
+| Kosten gesamt (zusätzlich zum Claude-Abo) | ca. 6 USD API-Verbrauch + Domain (IONOS, Betrag offen) |
+| Gewinn gesamt | negativ, ca. −20 € |
+| Freigegebenes Budget | 60 € (Gate 0) + bis 2.000 € schrittweise |
 | Zahlende Kunden | 0 |
 
 ## Erledigt
-- Phase-0-Analyse & Architektur: `PHASE0_TECH_ARCHITEKTUR.md`
-- Unternehmensdateien angelegt (dieser Ordner)
-- Owner-Aktionen definiert und gebündelt: `OWNER_ACTIONS.md`; Bündel A erledigt
-- GitHub-Repo pbgit04/company-hq mit Struktur + Firmendateien-Spiegel
-- Scheduled Task Wochenreport (AU-001) eingerichtet
+- Recherche, 44 Ideen, Entscheidung, Finanzmodell, Validierungsplan: /mnt/project-files/research/
+- Gate 0: Messtest (480 Abfragen) + Handvergleich ChatGPT, AGB-Prüfung → bestanden
+- Name Nennquote, Domain gekauft (IONOS), Landingpage-Entwurf, Gratis-Audit (funktioniert), Rechtstexte-Entwürfe
+- Code im Repo: app/web, app/audit (Branch claude/nennquote-web)
 
-## In Arbeit
-- Marktrecherche & Ideenbewertung (Research-Thread)
-
-## Blocker
-- keine technischen Blocker
+## Blocker / wartet auf Paul (OWNER_ACTIONS Bündel B)
+- WKO-Gründerservice, Gewerbeanmeldung, Stripe, Vercel-Konto, Prüfung der Rechtstexte
+- Veröffentlichung erst nach Gewerbe, Impressum und geprüften Rechtstexten **und** ausdrücklichem Ok von Paul
 
 ## Nächster Schritt
-1. Plan = Pro → Betrieb sparsam (PHASE0 §9).
-2. Erster Wochenreport läuft Mo 2026-12-21 ca. 07:09 Wien – danach prüfen.
-3. Nach Modellwahl: konkrete Produktinfrastruktur festlegen (INFRASTRUCTURE.md).
+1. Audit-Backend (Formular → Double-Opt-in → Audit-Mail) im Testmodus bauen
+2. Stripe-Checkout (Testmodus) für Gründungsagenturen
+3. Nach Pauls Ok: Vercel-Projekt, DNS laut product/DOMAIN_VERCEL_ANLEITUNG.md, Launch
