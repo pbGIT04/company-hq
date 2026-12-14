@@ -9,6 +9,7 @@ Nur eingetragene Automatisierungen existieren. Status „aktiv“ erst nach erfo
 | AU-003 | Incident-Triage | Scheduled Task, API-Trigger | Monitoring-Alarm | Analysiert Fehler, öffnet Fix-PR oder eskaliert | CTO | MTTR | Abo | Token löschen | geplant |
 | AU-004 | Wettbewerbs-Watch | Scheduled Task | wöchentlich | Preise/Features der Wettbewerber → research/ | Research | Änderungen erkannt | Abo | dito | geplant |
 | AU-005 | PR-Review | Scheduled Task, GitHub-Trigger | pull_request.opened | Unabhängiges Review (QA-Rolle) | QA | Fehler vor Merge | Abo | dito | geplant |
+| AU-006 | Nennquote Audit-Worker | Claude Code Scheduled Task (Cloud-Umgebung mit API-Keys) | alle 6 Std. | Führt app/audit/worker.py aus: holt bestätigte Anfragen aus Upstash, erstellt Audit (3 KI-APIs), schickt HTML-Bericht per Resend | CTO | Audit < 24 h nach Bestätigung, Fehlerquote < 10 % | ca. 1 USD API je Audit, max. 5 je Lauf | Task in claude.ai/code/routines deaktivieren | gebaut 2026-12-14 (Branch claude/nennquote-web), Task noch nicht angelegt |
 
 ## Automatisierungsgrad je Bereich (Ziel nach Modellwahl ausfüllen)
 | Bereich | voll | teilweise | gelegentliche Prüfung | nur Mensch |
