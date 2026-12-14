@@ -1,5 +1,5 @@
 """Audit-Worker: holt bestätigte Anfragen aus der Warteschlange, erstellt das Audit
-und schickt den HTML-Bericht per E-Mail. Läuft stündlich (GitHub Actions), max. MAX_JOBS pro Lauf.
+und schickt den HTML-Bericht per E-Mail. Läuft alle 6 Stunden als Claude Scheduled Task, max. MAX_JOBS pro Lauf.
 
 Umgebungsvariablen: OPENAI_API_KEY, PERPLEXITY_API_KEY, GEO_ANTHROPIC_API_KEY,
 UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, RESEND_API_KEY, optional MAIL_FROM, MAX_JOBS.
