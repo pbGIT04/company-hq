@@ -1,0 +1,21 @@
+# AUTOMATION_MAP
+
+Nur eingetragene Automatisierungen existieren. Status „aktiv“ erst nach erfolgreichem Testlauf.
+
+| ID | Name | Typ | Auslöser | Tut | Owner | Erfolgsmetrik | Kosten | Abschalten | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| AU-001 | Wochenreport | Claude Code Scheduled Task | Mo 07:07 Europe/Vienna | Liest company/ + KPI, schreibt WEEKLY_REPORT, erstellt Mail-Entwurf an Paul | Ops | pünktlich, korrekt | Abo-Kontingent | claude.ai/code/routines → Task deaktivieren | geplant (nach A1) |
+| AU-002 | KPI-Pull | Scheduled Task | täglich | Umsatz/Kosten aus Zahlungsanbieter & Hosting → KPI-Sheet | CFO | Abweichung < 1 % zu Quelle | Abo | dito | geplant (nach Launch) |
+| AU-003 | Incident-Triage | Scheduled Task, API-Trigger | Monitoring-Alarm | Analysiert Fehler, öffnet Fix-PR oder eskaliert | CTO | MTTR | Abo | Token löschen | geplant |
+| AU-004 | Wettbewerbs-Watch | Scheduled Task | wöchentlich | Preise/Features der Wettbewerber → research/ | Research | Änderungen erkannt | Abo | dito | geplant |
+| AU-005 | PR-Review | Scheduled Task, GitHub-Trigger | pull_request.opened | Unabhängiges Review (QA-Rolle) | QA | Fehler vor Merge | Abo | dito | geplant |
+
+## Automatisierungsgrad je Bereich (Ziel nach Modellwahl ausfüllen)
+| Bereich | voll | teilweise | gelegentliche Prüfung | nur Mensch |
+|---|---|---|---|---|
+| Recherche & Reporting | ✓ | | | |
+| Produktentwicklung | | ✓ | Releases (QA-Sub-Agent) | |
+| Kundenservice | | ✓ | Eskalationen | |
+| Marketing | | ✓ | neue Kanäle (Freigabe) | |
+| Finanzen | | ✓ | Monatsabschluss | Steuererklärung (Berater) |
+| Recht/Verträge | | | | ✓ Unterschriften, KYC |

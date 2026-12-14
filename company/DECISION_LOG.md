@@ -1,0 +1,13 @@
+# DECISION_LOG
+
+Format: ID · Datum · Entscheidung · Begründung · Alternativen · Stufe · reversibel? · Entschieden von
+
+| ID | Datum | Entscheidung | Begründung | Alternativen | Stufe | Reversibel | Von |
+|---|---|---|---|---|---|---|---|
+| D-001 | 2026-12-14 | Claude-Projekt bleibt Unternehmenszentrale; `company/` im Projektordner ist die einzige Wahrheit | Einziges Werkzeug mit Koordinator, parallelen Threads, gemeinsamem Speicher und Connectors | Notion, Google Drive als Zentrale | 0 | ja | CTO |
+| D-002 | 2026-12-14 | Code in privatem GitHub-Repo, gebaut mit Claude-Code-Cloud-Threads | Versionierung, CI, Wiederherstellung, GitHub-Trigger | Code nur im Projektordner | 0 | ja | CTO |
+| D-003 | 2026-12-14 | Dauerbetrieb = Produkt auf eigenem Hosting + Claude Code Scheduled Tasks; keine Agent Teams im Kernbetrieb | Agent Teams experimentell & nur interaktiv; Scheduled Tasks laufen ohne offenen Chat | Eigener 24/7-Agentenserver mit Agent SDK (später, falls nötig) | 0 | ja | CTO |
+| D-004 | 2026-12-14 | Kundenseitige KI über Claude API mit eigenem Key & Ausgabenlimit, nicht über das Abo | Abo ist für persönliche Nutzung; Kosten müssen pro Kunde messbar sein | – | 0 | ja | CTO |
+| D-005 | 2026-12-14 | Zahlungsabwicklung: Merchant of Record (z. B. Paddle) bevorzugt, finale Wahl nach Modellentscheidung | Übernimmt weltweite USt.-Abwicklung → minimiert Paul-Aufwand; Mehrkosten vs. Stripe (~3,5 %-Punkte) werden bei Launch gegen Steuerberaterkosten abgewogen | Stripe + Stripe Tax + OSS | 0 (Vorentscheidung) | ja | CTO |
+| D-006 | 2026-12-14 | Keine Werkzeuge vorab buchen (kein n8n, keine Zusatz-MCPs) | Erst Nutzen nachweisen | – | 0 | ja | CTO |
+| D-007 | 2026-12-14 | Betrieb auf Claude Pro auslegen: sparsame Sub-Agents, nur Wochenreport als Scheduled Task, Upgrade auf Max 5x nur bei nachgewiesenem Engpass | Paul hat Pro; Kosten minimieren | sofort Max 5x | 0 | ja | CTO |
