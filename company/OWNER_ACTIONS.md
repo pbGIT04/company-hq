@@ -33,7 +33,9 @@ Gebündelt in drei Zeitpunkten. Nichts davon kostet in Bündel A Geld. Ich frage
 - Anleitung: 1) https://github.com/new → Name `company-hq`, **Private**, „Add a README" anhaken → Create. 2) https://github.com/apps/claude/installations/select_target → pbGIT04 → „Only select repositories" → `company-hq` → Install. 3) Im Chat „Repo da" schreiben.
 - Prüfung/Danach: Ich hänge das Repo ans Projekt an, spiegle `company/`, lege Struktur + CI an und richte den Wochenreport ein.
 
-## Bündel B – JETZT (Gate 0 bestanden, Tranche bis 2.000 € freigegeben am 14.12.2026)
+## Bündel B – Gate 0 bestanden, Tranche bis 2.000 € freigegeben am 14.12.2026
+
+**Planänderung 14.12. (Paul):** Gewerbe (B3) und Stripe (B4) erst, wenn 5 bis 10 Agenturen ernsthaft zahlen wollen, um SVS-Pflicht ohne Umsatz zu vermeiden. Bis dahin nur Warteliste und Gratis-Audit, nichts wird verkauft. B1 erledigt. Jetzt offen: B6 (Vercel) und vor dem Livegang ein Impressum mit Name und Anschrift (Pflicht auch ohne Gewerbe).
 
 Reihenfolge ist wichtig. Gesamtzeit ca. 2 bis 3 Std., verteilt über 1 bis 2 Wochen.
 
