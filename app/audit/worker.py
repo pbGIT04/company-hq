@@ -10,9 +10,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit  # noqa: E402
 
 
+def _env(*names):
+    for n in names:
+        if os.environ.get(n):
+            return os.environ[n]
+    for k, v in os.environ.items():
+        if v and "READ_ONLY" not in k and any(k.endswith("_" + n) for n in names):
+            return v
+    raise KeyError(names[0])
+
+
 def redis(*cmd):
-    req = urllib.request.Request(os.environ["UPSTASH_REDIS_REST_URL"], data=json.dumps(cmd).encode(),
-                                 headers={"Authorization": "Bearer " + os.environ["UPSTASH_REDIS_REST_TOKEN"],
+    url = _env("UPSTASH_REDIS_REST_URL", "KV_REST_API_URL")
+    tok = _env("UPSTASH_REDIS_REST_TOKEN", "KV_REST_API_TOKEN")
+    req = urllib.request.Request(url, data=json.dumps(cmd).encode(),
+                                 headers={"Authorization": "Bearer " + tok,
                                           "Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=30))["result"]
 
