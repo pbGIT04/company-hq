@@ -27,7 +27,7 @@ Gebündelt in drei Zeitpunkten. Nichts davon kostet in Bündel A Geld. Ich frage
 
 ---
 
-**ACTION REQUIRED – A3: Privates Repo anlegen + Claude-App freigeben** (offen seit 2026-12-14)
+**ACTION REQUIRED – A3: Privates Repo anlegen + Claude-App freigeben** (ERLEDIGT 2026-12-14)
 - Warum: Deine Freigabe liegt vor, aber diese Umgebung darf keine neuen Repos anlegen (die GitHub-Schnittstelle lehnt das technisch ab). Außerdem sieht Claude derzeit kein einziges Repo, die Claude GitHub App ist also noch nicht installiert.
 - Zeit: 3 Min. · Kosten: 0 € · Risiko: gering, Claude sieht nur dieses eine Repo
 - Anleitung: 1) https://github.com/new → Name `company-hq`, **Private**, „Add a README" anhaken → Create. 2) https://github.com/apps/claude/installations/select_target → pbGIT04 → „Only select repositories" → `company-hq` → Install. 3) Im Chat „Repo da" schreiben.
@@ -59,3 +59,4 @@ Wochenreport lesen, gebündelte Freigaben erteilen.
 |---|---|---|
 | A1 | 2026-12-14 | GitHub verbunden, geprüft (Login pbGIT04) |
 | A2 | 2026-12-14 | Plan: Claude Pro |
+| A3 | 2026-12-14 | Repo pbgit04/company-hq angelegt, Claude-App installiert, geprüft |

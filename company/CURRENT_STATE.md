@@ -1,6 +1,6 @@
 # CURRENT_STATE
 
-Zuletzt aktualisiert: 2026-12-14 · von: CTO-Thread (Phase 0)
+Zuletzt aktualisiert: 2026-12-14 09:16 UTC · von: CTO-Thread (Phase 0)
 
 ## Phase
 Phase 0 abgeschlossen (v1) · Phase 1–2 läuft parallel im Research-Thread.
@@ -18,15 +18,17 @@ Phase 0 abgeschlossen (v1) · Phase 1–2 läuft parallel im Research-Thread.
 ## Erledigt
 - Phase-0-Analyse & Architektur: `PHASE0_TECH_ARCHITEKTUR.md`
 - Unternehmensdateien angelegt (dieser Ordner)
-- Owner-Aktionen definiert und gebündelt: `OWNER_ACTIONS.md`
+- Owner-Aktionen definiert und gebündelt: `OWNER_ACTIONS.md`; Bündel A erledigt
+- GitHub-Repo pbgit04/company-hq mit Struktur + Firmendateien-Spiegel
+- Scheduled Task Wochenreport (AU-001) eingerichtet
 
 ## In Arbeit
 - Marktrecherche & Ideenbewertung (Research-Thread)
 
 ## Blocker
-- GitHub verbunden (pbGIT04). Repo-Anlage freigegeben, aber technisch nur durch Paul möglich + Claude-App fehlt (OWNER_ACTIONS A3)
+- keine technischen Blocker
 
 ## Nächster Schritt
-1. Paul: OWNER_ACTIONS A3 (3 Min.). Plan = Pro → Betrieb sparsam (siehe PHASE0 §9).
-2. Danach CTO: privates Repo `company-hq` anlegen, `company/` spiegeln, Scheduled Task „Wochenreport“ einrichten.
+1. Plan = Pro → Betrieb sparsam (PHASE0 §9).
+2. Erster Wochenreport läuft Mo 2026-12-21 ca. 07:09 Wien – danach prüfen.
 3. Nach Modellwahl: konkrete Produktinfrastruktur festlegen (INFRASTRUCTURE.md).
