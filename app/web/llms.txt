@@ -1,0 +1,11 @@
+# Nennquote
+
+> Nennquote misst für Marketing- und SEO-Agenturen, wie häufig KI-Assistenten (ChatGPT, Perplexity, Claude) die Marken ihrer Kunden nennen, in deutscher und anderen EU-Sprachen, mit White-label-Reports. Messung über offizielle APIs, mehrere Läufe pro Frage, Ergebnisse als Häufigkeit (Trend-Indikator, kein Ranking).
+
+- Anbieter: Nennquote, Wien, Österreich. Kontakt: kontakt@nennquote.com
+- Status: Warteliste für Gründungsagenturen, kostenloses KI-Sichtbarkeits-Audit für eine Marke
+- Geplante Preise: Start 99 €/Monat (2 Projekte), Agentur 249 €/Monat (6 Projekte), Pro 549 €/Monat (15 Projekte), zzgl. USt.
+
+## Seiten
+- [Startseite und Gratis-Audit](https://www.nennquote.com/): Produkt, Methodik, Preise, FAQ
+- [Ratgeber: KI-Sichtbarkeit messen](https://www.nennquote.com/ratgeber/ki-sichtbarkeit-messen): Leitfaden für Agenturen mit Daten aus 480 Testabfragen
