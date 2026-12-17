@@ -25,13 +25,17 @@ def one(job):
     return {"city": city, "q": qi, "engine": engine, "run": run, "error": err}
 
 def retry(out):
-    """Fehlgeschlagene Läufe (meist Ratenlimits) langsam wiederholen."""
+    """Fehlgeschlagene Läufe (meist Ratenlimits) mit wenig Parallelität wiederholen."""
     import time
     d = json.load(open(out))
-    for i, r in enumerate(d["results"]):
-        if "error" in r:
-            time.sleep(4)
-            d["results"][i] = one((r["city"], r["q"], r["engine"], r["run"]))
+    idx = [i for i, r in enumerate(d["results"]) if "error" in r]
+    def job(i):
+        time.sleep(2)
+        r = d["results"][i]
+        return i, one((r["city"], r["q"], r["engine"], r["run"]))
+    with cf.ThreadPoolExecutor(3) as ex:
+        for i, r in ex.map(job, idx):
+            d["results"][i] = r
     json.dump(d, open(out, "w"), ensure_ascii=False)
     print("Rest-Fehler:", sum(1 for r in d["results"] if "error" in r))
 

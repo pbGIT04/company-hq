@@ -47,7 +47,7 @@ def analyse(raw):
             top.append({"name": a, "share": c / n, "by_engine": {SHORT[e]: (by_eng[e][a] / n_eng[e] if n_eng[e] else None) for e in ENG}})
         dom = collections.Counter()
         for _, _, r in per_ans:
-            dom.update({domain(u) for u in r["urls"]} - {""})
+            dom.update({d for d in (domain(u) for u in r["urls"]) if len(d.split(".")[0]) > 2})
         # Überlappung Top-5 je Assistentenpaar
         top5 = {e: {a for a, _ in by_eng[e].most_common(5)} for e in ENG}
         ov = {}
