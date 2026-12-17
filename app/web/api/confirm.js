@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
     await redis("SET", `join:${joinToken}`, JSON.stringify({ email: d.email, brand: d.brand, url: d.url, marketing: d.marketing }), "EX", 604800);
   }
   return res.status(200).send(page("Bestätigt: Ihr Audit läuft", `
-<div class="time">${ICONS.clock}<span><strong>Meist in wenigen Stunden in Ihrem Postfach</strong>, spätestens innerhalb von 24 Stunden. Sie müssen nichts weiter tun und können diese Seite schließen.</span></div>
+<div class="time">${ICONS.clock}<span><strong>Meist in wenigen Stunden in Ihrem Postfach</strong>, in der Regel innerhalb von 24 Stunden. Sie müssen nichts weiter tun und können diese Seite schließen.</span></div>
 <div class="box"><h2>Das steht in Ihrem Audit</h2><ul>
 <li><span><strong>Nennquote</strong>: wie oft ChatGPT, Perplexity und Claude ${esc(d.brand)} bei 10 typischen Kundenfragen nennen</span></li>
 <li><span><strong>Wettbewerber</strong>, die die Assistenten stattdessen empfehlen</span></li>

@@ -59,7 +59,9 @@ def analyze(brand, website, qs, res):
 
     def is_own(name):
         k = norm(name)
-        return len(k) >= 3 and (nb in k or k in nb)
+        if len(nb) < 3:  # sehr kurze oder nicht-lateinische Namen: nur exakter Treffer
+            return bool(nb) and k == nb
+        return len(k) >= 3 and (re.search(r"(^| )" + re.escape(nb) + r"( |$)", k) is not None or k in nb)
 
     def hit(r):
         return any(is_own(b) for b in r.get("brands", []))
@@ -158,9 +160,11 @@ def _findings(a):
     if a["own_hits"]:
         out.append(f"<b>{b}</b> wird in <b>{a['own_hits']} von {a['n']}</b> KI-Antworten genannt. "
                    f"Damit liegt die Marke auf <b>Platz {a['rank']}</b> von {a['brands_total']} genannten Anbietern.")
-    else:
+    elif a["brands_total"]:
         out.append(f"In <b>keiner der {a['n']}</b> KI-Antworten wird <b>{b}</b> genannt. "
                    f"Stattdessen empfehlen die Assistenten {a['brands_total']} andere Anbieter.")
+    else:
+        out.append(f"In <b>keiner der {a['n']}</b> KI-Antworten wird <b>{b}</b> genannt.")
     tc = a["top_comp"]
     if tc and tc["count"]:
         if a["own_hits"] and tc["count"] > a["own_hits"]:
@@ -415,7 +419,7 @@ def render(brand, website, category, lang, qs, res, runs=3, date=None):
 <ol class="acts">{acts}</ol></section>
 
 <section class="card cta noprint"><p class="kicker" style="color:#7fd8b6">Für Agenturen</p><h2>Aus einem Schnappschuss wird ein Verlauf</h2>
-<p class="sub">Dieses Audit ist eine Momentaufnahme. Mit Nennquote messen Sie die KI-Sichtbarkeit Ihrer Kundenmarken jede Woche und zeigen, was Ihre Arbeit bewirkt, in Reports unter Ihrem Logo.</p>
+<p class="sub">Dieses Audit ist eine Momentaufnahme. Mit Nennquote messen Sie künftig die KI-Sichtbarkeit Ihrer Kundenmarken jede Woche und zeigen, was Ihre Arbeit bewirkt, in Reports unter Ihrem Logo.</p>
 <table class="cmp"><thead><tr><th></th><th>Gratis-Audit</th><th>Nennquote-Pilot</th></tr></thead><tbody>
 <tr><td>Messung</td><td>einmalig</td><td>jede Woche, mit Verlauf</td></tr>
 <tr><td>Läufe je Frage</td><td>{runs}</td><td>mindestens 8 (stabilere Werte)</td></tr>
