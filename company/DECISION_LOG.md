@@ -17,3 +17,19 @@ Format: ID · Datum · Entscheidung · Begründung · Alternativen · Stufe · r
 - Paul hat Tranche bis 2.000 € schrittweise freigegeben (Entscheidungskarte 17:28).
 - Name: Nennquote (nennquote.com frei laut RDAP). Begründung: product/BRAND.md
 - Shopify-Nebenprojekt verworfen (gesättigt): research/gate0/NEBENPROJEKT_SHOPIFY_PRUEFUNG.md
+
+## 2026-12-17 – Mail-Zustellbarkeit (Spam)
+- DNS geprüft [F, dns.google 17.12.]: SPF send.nennquote.com (amazonses), DKIM resend._domainkey, DMARC über IONOS-CNAME (p=none), MX IONOS. Keine DNS-Änderung nötig.
+- Code (PR 4): Textversion, Reply-To kontakt@nennquote.com, Bestätigungslink als sichtbare URL, Audit als Link /api/report?t=… (30 Tage) statt HTML-Anhang.
+- Rest ist Domain-Reputation (neue Domain), bessert sich mit Zeit und „Kein Spam“-Markierungen.
+
+## 2026-12-17 – Wachstum ohne Kaltakquise (CEO)
+- Befund [F]: 0 echte Audit-Anfragen seit Livegang 14.12. (Worker-Log). Ursache: kein Besucherkanal.
+- Entscheidung (Stufe 0/1): Content- und Datenkanal zuerst. Ratgeber „KI-Sichtbarkeit messen“, Studie „Welche Agenturen empfehlen KI-Assistenten?“ (8 Städte AT/DE/CH, 384 Abfragen, ca. 5 USD API, Stufe 1 aus Tranche 2), robots/sitemap/llms.txt/strukturierte Daten. Plan: GROWTH_PLAN.md.
+- Begründung Studie: Agenturen suchen nach sich selbst und teilen Ergebnisse; einzigartige Daten verdienen Links; die Studie demonstriert das Produkt. Keine Qualitätsbewertung von Agenturen, nur Nennhäufigkeit mit Methodik.
+- An Paul (Bündel D): Search Console/Bing, Google-Ads-Test max. 300 € vorziehen, Verzeichniskonten.
+
+## 2026-12-17 – Budget & Umsatzpfad
+- Paul: „Was du für wichtig hältst aus den 2.000 €, machen wir.“ CEO-Empfehlung: nur Google-Ads-Test max. 300 € jetzt; Anwalt erst bei Verkauf. AlternativeTo Priority Review 25 USD (Paul, 17.12.).
+- API-Guthaben +40 USD (Paul, 17.12.).
+- Pilot-Einladung in jeder Audit-Mail; Gewerbe ab 3 ernsthaften Pilot-Zusagen (Vorschlag, Pauls Regel war 5–10).
