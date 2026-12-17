@@ -116,6 +116,7 @@ def page(s):
 <link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"Article","headline":"Welche Agenturen empfehlen ChatGPT, Perplexity und Claude?","inLanguage":"de","datePublished":"2026-12-17","dateModified":str(datetime.date.today()),"author":{"@type":"Organization","name":"Nennquote","url":"https://www.nennquote.com/"},"publisher":{"@type":"Organization","name":"Nennquote"}}, ensure_ascii=False)}</script>
 <script type="application/ld+json">{faq_ld}</script>
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script>
 </head><body>
 <header><div class="w"><a class="logo" href="/">Nenn<span>quote</span></a>
 <nav><a href="/beispiel-audit">Beispiel-Report</a><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/#preise">Preise</a><a href="/?src=studie#audit">Gratis-Audit</a></nav></div></header>
