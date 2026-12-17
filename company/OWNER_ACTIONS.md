@@ -54,6 +54,33 @@ Ich übernehme: Landingpage, Gratis-Audit, Rechtstexte-Entwürfe, Stripe-Einbind
 - C1: Freigabe der öffentlichen Veröffentlichung (Website, erste Marketingkanäle).
 - C2: Hosting-Konto(s) anlegen bzw. bestätigen, falls Vertrag/Zahlungsmittel nötig.
 
+## Bündel D – Besucher auf die Seite bringen (17.12.2026, ca. 30 Min. gesamt)
+
+Die Seite ist live, hat aber 0 echte Anfragen, weil noch kein Kanal Besucher bringt. Details: GROWTH_PLAN.md.
+
+**ACTION REQUIRED – D0: API-Guthaben aufladen** (ERLEDIGT 2026-12-17 11:15 UTC, je 20 USD bei Anthropic und OpenAI; alle 3 APIs getestet)
+- Warum: Seit 17.12. ca. 11:30 UTC sind die Guthaben bei Anthropic und OpenAI leer [F: API-Antwort „credit balance too low“ bzw. „insufficient_quota“]. Verbraucht hat sie zuletzt die Agentur-Studie. Neue Audit-Anfragen bleiben ohne Guthaben in der Warteschlange hängen.
+- Zeit: 5 Min. · Kosten: Empfehlung je 20 USD (zusammen ca. 37 €, aus Tranche 2) · Auto-Aufladung AUS lassen
+- Anleitung: 1) console.anthropic.com → Billing → Add credits → 20 USD. 2) platform.openai.com/settings/organization/billing → Add credit → 20 USD. 3) Im Chat „Guthaben da“ schreiben.
+- Danach: Ich prüfe die Audit-Warteschlange, schließe die Studie ab (ca. 6 USD) und veröffentliche sie. Rest reicht für ca. 30 Audits.
+
+**ACTION REQUIRED – D1: Google Search Console + Bing Webmaster Tools** (ERLEDIGT 2026-12-17, Sitemap eingereicht, Bing importiert)
+- Warum: Ohne Anmeldung indexiert Google die neuen Ratgeber- und Studienseiten nur langsam. Bing ist zusätzlich die Suchquelle von ChatGPT, also unser eigenes GEO.
+- Zeit: 10 Min. · Kosten: 0 € · Risiko: keins
+- Anleitung: 1) search.google.com/search-console → Property hinzufügen → „Domain“ → nennquote.com → den angezeigten TXT-Eintrag bei IONOS unter Domain → DNS als TXT-Eintrag für @ anlegen → Bestätigen. 2) Sitemap eintragen: https://www.nennquote.com/sitemap.xml. 3) bing.com/webmasters → „Aus Google Search Console importieren“. 4) Im Chat „Search Console da“ schreiben.
+- Danach: Ich werte wöchentlich Suchbegriffe und Klicks aus (falls du mir Lesezugriff gibst, sonst per Screenshot im Wochenreport).
+
+**ACTION REQUIRED – D2: Google-Ads-Test, gestuft, max. 150 € (aus Tranche 2) – JETZT STARTKLAR (Redesign live seit 17.12.)** – Paul hat 17.12. zugestimmt („wenn du sagst wir brauchen das“).
+- Warum: Schnellster ehrlicher Test, ob Agenturen das Audit wollen. 3 Testzellen (Tool, Agentur, Vergleich) à 25 €, 5 €/Tag; Zelle ohne bestätigte Anfrage nach 25 € wird pausiert, nachgelegt nur bei ≤ 40 € je bestätigter Anfrage, hart Schluss bei 150 €.
+- Zeit: ca. 15 Min. einmalig, dann montags 1 Screenshot · Kosten: max. 150 € · Risiko: Geld weg ohne Signal (begrenzt)
+- Anleitung: product/ads/GOOGLE_ADS_KAMPAGNE.md, Abschnitt „Klickanleitung“ (Schritte 1–11, alle Texte zum Kopieren drin). Danach im Thread „Ads live“ schreiben.
+
+**ACTION REQUIRED – D3: Einträge in Software-Verzeichnissen** (ERLEDIGT 17.12.: OMR Reviews eingereicht, AlternativeTo eingereicht mit Priority Review 25 USD)
+- Warum: KI-Assistenten zitieren solche Verzeichnisse häufig als Quelle; Agenturen suchen dort Tools.
+- Zeit: 10 Min. · Kosten: 0 € · Risiko: gering (Konto unter kontakt@nennquote.com, kein Gesicht)
+- Anleitung: Konten anlegen bei OMR Reviews (omr.com/de/reviews, „Produkt eintragen“) und AlternativeTo. Texte, Logo und Kategorie liefere ich in product/verzeichnisse/ (folgt).
+- Danach: Ich halte die Profile aktuell.
+
 ## Danach – laufend (15–30 Min./Woche)
 Wochenreport lesen, gebündelte Freigaben erteilen.
 

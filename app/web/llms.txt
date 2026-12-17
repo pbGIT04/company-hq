@@ -10,4 +10,5 @@
 - [Startseite und Gratis-Audit](https://www.nennquote.com/): Produkt, Methodik, Preise, FAQ
 - [Beispiel-Report](https://www.nennquote.com/beispiel-audit): vollständiges KI-Sichtbarkeits-Audit aus echten Messdaten (Buchhaltungssoftware, Marke anonymisiert)
 - [Ratgeber: KI-Sichtbarkeit messen](https://www.nennquote.com/ratgeber/ki-sichtbarkeit-messen): Leitfaden für Agenturen mit Daten aus 480 Testabfragen
+- [Vergleich: GEO-Tools für Agenturen](https://www.nennquote.com/ratgeber/geo-tools-vergleich): Peec AI, Otterly.AI, Profound mit Preisen und Quellen (Stand 17.12.2026)
 - [Studie: Welche Agenturen empfehlen KI-Assistenten?](https://www.nennquote.com/studie/agenturen-ki-empfehlungen): 381 Abfragen in Wien, Graz, Linz, Salzburg, Berlin, München, Hamburg, Zürich (Dezember 2026)

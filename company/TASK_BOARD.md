@@ -15,3 +15,9 @@ Status: TODO · DOING · BLOCKED · DONE (nur wenn verifiziert)
 | T-009 | KPI-Dashboard als Google Sheet anlegen | CFO | TODO | T-004 | via Connector |
 | T-010 | Unterlagen für Steuerberater (Rechtsform, USt/OSS, Kleinunternehmer, Impressum) | Legal | TODO | T-004 | Paul nimmt Termin wahr |
 | T-011 | Produktinfrastruktur konkretisieren | CTO | TODO | T-004 | |
+| T-012 | Website live + Audit-Worker | CTO | DONE | – | 14./15.12., AU-006 |
+| T-013 | Wachstumsplan ohne Kaltakquise | CEO | DONE | – | GROWTH_PLAN.md |
+| T-014 | Ratgeber + Datenstudie + SEO-Grundlagen | Marketing | DONE | – | PR 7 + PR 8 gemergt 17.12., Studie live |
+| T-015 | Search Console/Bing (DONE 17.12.), Verzeichniskonten (Texte da), Ads-Test | Paul | DOING | Paul | OWNER_ACTIONS Bündel D |
+| T-016 | Vergleichsseite GEO-Tools, Stadtseiten, Beispiel-Audit-Seite | Marketing | TODO | T-014 | |
+| T-017 | Partnerliste + Bewerbungsentwürfe | CEO | TODO | – | nur über Formulare/Programme, keine Kaltmails |
