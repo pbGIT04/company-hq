@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nennquote: KI-Sichtbarkeit für Agenturen messen</title>
-<meta name="description" content="Wie oft nennen ChatGPT, Perplexity und Claude Ihre Kundenmarken? White-label-Reports für Agenturen, ehrlich gemessen.">
+<meta name="description" content="Wie oft empfehlen ChatGPT, Perplexity und Claude die Marken Ihrer Kunden, und wen stattdessen? Kostenloses KI-Sichtbarkeits-Audit und White-label-Reports für Agenturen.">
 <link rel="canonical" href="https://www.nennquote.com/">
 <meta property="og:title" content="Nennquote: KI-Sichtbarkeit für Agenturen messen">
 <meta property="og:description" content="Wie oft nennen ChatGPT, Perplexity und Claude Ihre Kundenmarken? Kostenloses Audit für Agenturen.">
@@ -17,98 +17,233 @@
 ]}
 </script>
 <style>
-:root{--ink:#14202b;--mut:#5b6875;--bg:#fbfaf7;--card:#fff;--line:#e4e1da;--acc:#1f6f5c;--acc2:#e9f3ef}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-.w{max-width:1040px;margin:0 auto;padding:0 22px}
-header{padding:18px 0;border-bottom:1px solid var(--line)}header .w{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:750;letter-spacing:-.02em}.logo span{color:var(--acc)}
-nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:15px}
-.hero{padding:72px 0 48px}.hero h1{font-size:44px;line-height:1.12;letter-spacing:-.02em;margin:0 0 18px;max-width:780px}
-.hero p{font-size:20px;color:var(--mut);max-width:680px;margin:0 0 28px}
-.btn{display:inline-block;background:var(--acc);color:#fff;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
-.btn.sec{background:transparent;color:var(--acc);border:1.5px solid var(--acc);margin-left:10px}
-section{padding:52px 0;border-top:1px solid var(--line)}h2{font-size:30px;letter-spacing:-.01em;margin:0 0 22px}
+:root{--ink:#14202b;--mut:#5b6875;--bg:#f6f4ef;--card:#fff;--line:#e4e1da;--acc:#1f6f5c;--acc2:#e9f3ef;--bar:#9aa7b2;--dark:#14202b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:750;letter-spacing:-.02em;font-size:19px;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+nav{display:flex;align-items:center;gap:22px}nav a{color:var(--mut);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
+nav .btn{color:#fff;padding:9px 16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:14px 24px;border-radius:9px;text-decoration:none;font-weight:650;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#185b4b}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.sec:hover{border-color:var(--ink)}
+.hero{padding-top:70px;padding-bottom:64px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:13.5px;font-weight:650;color:var(--acc);background:var(--acc2);padding:5px 12px;border-radius:99px;margin:0 0 18px}
+.hero h1{font-size:50px;line-height:1.07;letter-spacing:-.03em;margin:0 0 20px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:20px;color:var(--mut);margin:0 0 30px;max-width:560px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;color:var(--mut)}
+.ticks li:before{content:"✓";color:var(--acc);font-weight:700;margin-right:7px}
+/* Vorschau-Karte */
+.preview{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 4px rgba(20,32,43,.04),0 30px 60px -30px rgba(20,32,43,.28);transform:rotate(.6deg)}
+.pv-head{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.pv-ring{position:relative;width:96px;height:96px;flex:0 0 96px}.pv-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pv-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:25px;letter-spacing:-.02em}
+.pv-head small{display:block;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.pv-head strong{font-size:21px;display:block;margin:2px 0 4px}
+.pill{display:inline-block;font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px;background:#fff4d6;color:#7a5a00}
+.pv-sub{font-size:12.5px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;font-size:13.5px}
+.bar .t i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0}
+.bar.own{font-weight:700}.bar.own .t i{background:var(--acc)}
+.bar .p{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.pv-eng{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.pv-eng div{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--mut)}.pv-eng b{display:block;font-size:19px;color:var(--ink)}
+.pv-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12.5px;color:var(--mut)}
+/* Abschnitte */
+section{padding:84px 0}
+.sec-head{max-width:720px;margin:0 0 38px}
+.kicker{font-size:13px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h2{font-size:38px;line-height:1.12;letter-spacing:-.025em;margin:0 0 14px}
+.sec-head p{font-size:18.5px;color:var(--mut);margin:0}
+.dark{background:var(--dark);color:#fff}.dark .sec-head p{color:#b9c4cd}.dark .kicker{color:#7fd8b6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stat{border-top:2px solid #2fa37f;padding-top:18px}
+.stat b{display:block;font-size:52px;letter-spacing:-.03em;line-height:1;margin-bottom:10px}
+.stat p{margin:0 0 8px;color:#dce3e8}.stat a{color:#8d9ba6;font-size:13px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.c h3{margin:0 0 8px;font-size:18px}.c p{margin:0;color:var(--mut)}
-.stat{font-size:34px;font-weight:750;color:var(--acc)}
-.price .amt{font-size:34px;font-weight:750}.price ul{padding-left:18px;color:var(--mut);margin:12px 0 0}
-.price.hl{border:2px solid var(--acc)}
-.note{background:var(--acc2);border-radius:10px;padding:16px 18px;margin-top:20px}
-form{display:grid;gap:12px;max-width:560px}input,select{font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
-label{font-size:14px;color:var(--mut)}.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
-details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}
-footer{padding:36px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--mut)}
-@media(max-width:800px){.g3,.g2{grid-template-columns:1fr}.hero h1{font-size:32px}.btn.sec{margin:10px 0 0}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.c h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}.c p{margin:0;color:var(--mut);font-size:16px}
+.num{font-size:40px;font-weight:760;letter-spacing:-.03em;color:var(--acc);line-height:1;margin:0 0 12px}
+.ico{width:42px;height:42px;border-radius:11px;background:var(--acc2);display:grid;place-items:center;margin:0 0 16px}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(20,32,43,.35);background:#fff;text-decoration:none;color:inherit}
+.shot .chrome{height:30px;background:#efede8;display:flex;align-items:center;gap:6px;padding:0 12px}.shot .chrome i{width:9px;height:9px;border-radius:50%;background:#d7d3cb}
+.feat{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:16px}
+.feat li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.feat li span{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.feat b{display:block}.feat p{margin:2px 0 0;color:var(--mut);font-size:15.5px}
+.mx{width:100%;border-collapse:separate;border-spacing:3px;font-size:13px}
+.mx td{padding:8px 9px;border-radius:7px}.mx td.q{background:var(--bg);color:var(--ink)}.mx td.n{text-align:center;font-weight:650;width:52px}
+.c0{background:#f3f1ec;color:#9a9a92}.c1{background:#d8ebe3;color:#1f4f43}.c3{background:#1f6f5c;color:#fff}
+.steps{counter-reset:s}.steps .c{position:relative;padding-top:64px}
+.steps .c:before{counter-increment:s;content:counter(s);position:absolute;top:24px;left:26px;width:30px;height:30px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:750}
+.price .amt{font-size:40px;font-weight:760;letter-spacing:-.02em}.price .per{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.price ul{padding:0;margin:0;list-style:none;display:grid;gap:8px;font-size:15.5px}.price li:before{content:"✓";color:var(--acc);font-weight:700;margin-right:8px}
+.price.hl{border:2px solid var(--acc);position:relative}.price.hl:after{content:"Empfehlung";position:absolute;top:-12px;left:24px;background:var(--acc);color:#fff;font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px}
+.note{background:var(--acc2);border-radius:12px;padding:18px 20px;margin-top:22px;font-size:16px}
+/* Formular */
+.form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 20px 50px -30px rgba(20,32,43,.25)}
+form{display:grid;gap:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1px solid #d6d2c9;border-radius:9px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}
+.hint{font-size:12.5px;color:var(--mut);margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);font-weight:400;margin:0}.chk input{width:auto;margin-top:3px}
+form .btn{width:100%;font-size:17px;padding:15px}
+.side h2{font-size:34px}.side p{color:var(--mut);font-size:17.5px}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:650;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0;max-width:760px}
+.faq{max-width:860px}
+footer{padding:40px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--mut);margin-right:16px}footer span{display:flex;flex-wrap:wrap;gap:6px 0}
+@media(max-width:920px){.hero,.split,.form-wrap{grid-template-columns:1fr}.hero{padding-top:44px;gap:40px}.hero h1{font-size:38px}.preview{transform:none}
+nav a:not(.btn){display:none}.g3,.g2,.stats{grid-template-columns:1fr}h2{font-size:30px}section{padding:60px 0}.stat b{font-size:42px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.hero h1{font-size:33px}.bar{grid-template-columns:96px 1fr 36px}.form-card{padding:22px}}
 </style>
 </head>
 <body>
-<header><div class="w"><div class="logo">Nenn<span>quote</span></div>
-<nav><a href="#so">So messen wir</a><a href="/studie/agenturen-ki-empfehlungen">Studie</a><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="#preise">Preise</a><a href="#faq">FAQ</a><a href="#audit">Gratis-Audit</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/">Nenn<span>quote</span></a>
+<nav><a href="#report">Beispiel-Report</a><a href="#so">So funktioniert's</a><a href="/studie/agenturen-ki-empfehlungen">Studie</a><a href="#preise">Preise</a><a href="#faq">FAQ</a><a class="btn" href="#audit">Gratis-Audit</a></nav></div></header>
 
 <div class="w hero">
-<h1>Wie oft empfehlen ChatGPT, Perplexity und Claude die Marken Ihrer Kunden?</h1>
-<p>Nennquote misst die KI-Sichtbarkeit Ihrer Kunden jede Woche, auf Deutsch und in jeder EU-Sprache, und liefert Reports unter Ihrem Agentur-Logo. Ehrlich gemessen, mit offener Methodik.</p>
-<a class="btn" href="#audit">Kostenloses Audit für einen Kunden</a><a class="btn sec" href="#preise">Auf die Warteliste</a>
+<div>
+<span class="eyebrow">Für Marketing-, SEO- und Webagenturen</span>
+<h1>Empfiehlt ChatGPT Ihre Kunden, <em>oder deren Konkurrenz?</em></h1>
+<p class="lead">Nennquote misst, wie oft ChatGPT, Perplexity und Claude eine Marke bei echten Kundenfragen nennen, wer stattdessen empfohlen wird und welche Quellen den Ausschlag geben. Auf Deutsch und in jeder EU-Sprache, geplant als laufender Report unter Ihrem Logo.</p>
+<div class="cta-row"><a class="btn" href="#audit">Kostenloses Audit anfordern</a><a class="btn sec" href="/beispiel-audit">Beispiel-Report ansehen</a></div>
+<ul class="ticks"><li>Kostenlos und unverbindlich</li><li>Bericht meist in wenigen Stunden</li><li>Offizielle Schnittstellen, kein Scraping</li></ul>
+</div>
+<a class="preview" href="/beispiel-audit" style="text-decoration:none;color:inherit" aria-label="Beispiel-Report öffnen">
+<div class="pv-head">
+<div class="pv-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#e4e1da" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="#1f6f5c" stroke-width="11" stroke-linecap="round" stroke-dasharray="41.9 251.3"/></svg><b>17 %</b></div>
+<div><small>KI-Sichtbarkeits-Audit</small><strong>Beispielmarke</strong><span class="pill">Teilweise sichtbar</span></div>
+</div>
+<p class="pv-sub">Wer stattdessen empfohlen wird (Anteil der 90 Antworten)</p>
+<div class="bars">
+<div class="bar"><span>sevdesk</span><span class="t"><i style="width:100%"></i></span><span class="p">69 %</span></div>
+<div class="bar"><span>Lexware Office</span><span class="t"><i style="width:86%"></i></span><span class="p">59 %</span></div>
+<div class="bar"><span>DATEV</span><span class="t"><i style="width:45%"></i></span><span class="p">31 %</span></div>
+<div class="bar own"><span>Beispielmarke</span><span class="t"><i style="width:24%"></i></span><span class="p">17 %</span></div>
+</div>
+<div class="pv-eng"><div>ChatGPT<b>3 %</b></div><div>Perplexity<b>13 %</b></div><div>Claude<b>33 %</b></div></div>
+<div class="pv-foot"><span>Echte Messdaten, Marke anonymisiert</span><span style="color:var(--acc);font-weight:650">Ganzen Report ansehen →</span></div>
+</a>
 </div>
 
-<section><div class="w">
-<h2>Warum Ihre Kunden danach fragen</h2>
-<div class="g3">
-<div class="c"><h3>Neue Suchgewohnheit</h3><p>Immer mehr Menschen fragen KI-Assistenten statt Google, welche Steuerberatung, welcher Shop oder welche Software passt. Wer dort nicht genannt wird, ist unsichtbar.</p></div>
-<div class="c"><h3>Neue Agenturleistung</h3><p>Mit einem monatlichen KI-Sichtbarkeitsreport bieten Sie eine abrechenbare Leistung an, ohne eigenes Tool und ohne Zusatzaufwand.</p></div>
-<div class="c"><h3>Lokal statt nur US</h3><p>Wir messen mit Fragen in der Sprache und im Land Ihrer Kunden, von Wien bis Rotterdam.</p></div>
+<section class="dark"><div class="w">
+<div class="sec-head"><p class="kicker">Warum jetzt</p><h2>Die Kaufentscheidung beginnt immer öfter mit einer Frage an die KI</h2>
+<p>Wer in der Antwort nicht vorkommt, landet gar nicht erst auf der Liste. Und anders als bei Google gibt es keine zehn blauen Links, sondern meist nur eine Handvoll Namen.</p></div>
+<div class="stats">
+<div class="stat"><b>900 Mio.</b><p>Menschen nutzen ChatGPT jede Woche (Angabe von OpenAI).</p><a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" rel="noopener" target="_blank">TechCrunch, Februar 2026</a></div>
+<div class="stat"><b>68 %</b><p>der Deutschen starten mindestens einmal täglich eine Suche über einen KI-Assistenten.</p><a href="https://yougov.com/de-de/artikel/55191-neue-studie-zur-web-suche-in-deutschland-ki-assistenten-sind-wichtiger-erganzender-suchkanal-doch-suchmaschinen-bleiben-fuhrend" rel="noopener" target="_blank">YouGov, Juli 2026, n = 1.005</a></div>
+<div class="stat"><b>21 %</b><p>beenden ihre Suche direkt nach der KI-Antwort, ohne weiterzuklicken.</p><a href="https://yougov.com/de-de/artikel/55191-neue-studie-zur-web-suche-in-deutschland-ki-assistenten-sind-wichtiger-erganzender-suchkanal-doch-suchmaschinen-bleiben-fuhrend" rel="noopener" target="_blank">YouGov, Juli 2026</a></div>
 </div>
+</div></section>
+
+<section><div class="w">
+<div class="sec-head"><p class="kicker">Was wir gemessen haben</p><h2>Ein Screenshot aus ChatGPT sagt fast nichts</h2>
+<p>KI-Antworten schwanken von Anfrage zu Anfrage, und jeder Assistent empfiehlt andere Marken. Das zeigen unsere eigenen Messungen mit über 800 Abfragen.</p></div>
+<div class="g3">
+<div class="c"><div class="num">0,23</div><h3>Zwei Antworten, kaum Überschneidung</h3><p>Stellt man ChatGPT dieselbe Frage zweimal, teilen die Antworten im Schnitt nur knapp ein Viertel ihrer Marken. Erst viele Läufe zeigen, wer verlässlich genannt wird.</p></div>
+<div class="c"><div class="num">27–39 %</div><h3>Jeder Assistent sieht es anders</h3><p>Die Top-5-Marken von ChatGPT, Perplexity und Claude überschneiden sich nur zu 27 bis 39 %. Wer nur einen Assistenten prüft, sieht nur einen Ausschnitt.</p></div>
+<div class="c"><div class="num">17 %</div><h3>Keine „Nummer 1 in ChatGPT“</h3><p>In unserer Agentur-Studie in 8 Städten kam selbst die meistgenannte Agentur einer Stadt im Schnitt nur in 17 % der Antworten vor. <a href="/studie/agenturen-ki-empfehlungen">Zur Studie</a></p></div>
+</div>
+</div></section>
+
+<section id="report" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="w split">
+<div>
+<p class="kicker">Das Gratis-Audit</p><h2>Ein Report, den Sie Ihrem Kunden direkt zeigen können</h2>
+<p style="color:var(--mut);font-size:18px;margin:0 0 26px">Kein Datenfriedhof, sondern klare Antworten: Wie sichtbar ist die Marke, wer gewinnt stattdessen, und was ist als Nächstes zu tun?</p>
+<ul class="feat">
+<li><span>1</span><div><b>Nennquote und Platzierung</b><p>Anteil der KI-Antworten mit der Marke, Platz unter allen genannten Anbietern.</p></div></li>
+<li><span>2</span><div><b>Wettbewerber im Vergleich</b><p>Wer bei denselben Fragen stattdessen empfohlen wird, mit Originalauszügen aus den Antworten.</p></div></li>
+<li><span>3</span><div><b>Ergebnis je Kundenfrage und Assistent</b><p>Auf einen Blick: wo die Marke fehlt und wo sie gewinnt.</p></div></li>
+<li><span>4</span><div><b>Quellen und konkrete nächste Schritte</b><p>Welche Websites die KI zitiert und welche Maßnahmen die Nennquote erhöhen.</p></div></li>
+</ul>
+<div class="cta-row"><a class="btn" href="/beispiel-audit">Beispiel-Report öffnen</a><a class="btn sec" href="#audit">Eigene Marke prüfen</a></div>
+</div>
+<a class="shot" href="/beispiel-audit" aria-label="Beispiel-Report öffnen"><div class="chrome"><i></i><i></i><i></i></div>
+<div style="padding:20px 22px 16px">
+<p style="margin:0 0 10px;font-weight:700;font-size:16px">Ergebnis je Kundenfrage</p>
+<table class="mx"><tr><td class="q">Welche Buchhaltungssoftware kann ich mit meinem Steuerberater und DATEV nutzen?</td><td class="n c0">0/3</td><td class="n c0">0/3</td><td class="n c0">0/3</td></tr>
+<tr><td class="q">Welche Software erstellt E-Rechnungen im XRechnung- und ZUGFeRD-Format?</td><td class="n c1">1/3</td><td class="n c3">3/3</td><td class="n c3">3/3</td></tr>
+<tr><td class="q">Was ist das beste Buchhaltungsprogramm für Selbständige mit wenig Zeit?</td><td class="n c0">0/3</td><td class="n c0">0/3</td><td class="n c1">1/3</td></tr></table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:16px">Empfohlene nächste Schritte</p>
+<p style="margin:0;font-size:14px;color:var(--mut)"><b style="color:var(--ink)">1. Antworten auf die Fragen liefern, bei denen die Marke fehlt</b><br>6 von 10 Kundenfragen beantwortet die KI ohne Beispielmarke …</p>
+</div></a>
 </div></section>
 
 <section id="so"><div class="w">
-<h2>So messen wir, und warum das wichtig ist</h2>
-<div class="g2">
-<div class="c"><div class="stat">≥ 8 Läufe</div><p>KI-Antworten schwanken stark. In unserem eigenen Test teilten zwei Antworten auf dieselbe Frage oft nur ein Viertel ihrer Marken. Darum stellen wir jede Frage mehrfach und zeigen Häufigkeiten, keine Zufallstreffer.</p></div>
-<div class="c"><div class="stat">3 Assistenten</div><p>ChatGPT, Perplexity und Claude nennen sehr unterschiedliche Marken: Im Test überschnitten sich ihre Top-5 nur zu 27 bis 39 %. Wer nur einen Assistenten misst, sieht nur einen Ausschnitt.</p></div>
-<div class="c"><div class="stat">Quellen</div><p>Sie sehen, welche Websites die Assistenten zitieren, und erhalten eine konkrete Maßnahmenliste: Welche Quellen und Inhalte fehlen Ihrem Kunden?</p></div>
-<div class="c"><div class="stat">Offen</div><p>Wir messen über die offiziellen Schnittstellen der Anbieter. Die Antworten dort weichen von der App teilweise ab, in unserem Test fanden sich 58 bis 65 % der App-Nennungen wieder. Das steht so auch in jedem Report, als Trend-Indikator und nicht als exakte Position.</p></div>
+<div class="sec-head"><p class="kicker">So funktioniert's</p><h2>In drei Schritten zum Audit</h2></div>
+<div class="g3 steps">
+<div class="c"><h3>Marke und Branche angeben</h3><p>Name, Website, Branche und Region. Wir formulieren daraus 10 Fragen, wie echte Interessenten sie stellen, ohne den Markennamen.</p></div>
+<div class="c"><h3>Wir fragen die KI, mehrfach</h3><p>Jede Frage geht mehrfach an ChatGPT, Perplexity und Claude, jeweils mit Websuche. Wir zählen, wer genannt und welche Quelle zitiert wird.</p></div>
+<div class="c"><h3>Report im Postfach</h3><p>Meist innerhalb weniger Stunden, in der Regel innerhalb von 24 Stunden: der Report als Link, druckbar als PDF und bereit für das Kundengespräch.</p></div>
 </div>
 </div></section>
 
-<section id="preise"><div class="w">
-<h2>Geplante Preise für Agenturen</h2>
+<section style="padding-top:0"><div class="w">
+<div class="sec-head"><p class="kicker">Für Agenturen</p><h2>Eine neue Leistung, die Ihre Kunden verstehen</h2></div>
 <div class="g3">
-<div class="c price"><h3>Start</h3><div class="amt">99 €</div><p>pro Monat, zzgl. USt.</p><ul><li>2 Kundenprojekte</li><li>15 Fragen je Projekt, wöchentlich</li><li>White-label-PDF</li></ul></div>
-<div class="c price hl"><h3>Agentur</h3><div class="amt">249 €</div><p>pro Monat, zzgl. USt.</p><ul><li>6 Kundenprojekte</li><li>Kundenportal mit Ihrem Logo</li><li>Maßnahmenlisten</li></ul></div>
-<div class="c price"><h3>Pro</h3><div class="amt">549 €</div><p>pro Monat, zzgl. USt.</p><ul><li>15 Kundenprojekte</li><li>mehr Fragen und Läufe</li><li>Wettbewerbsvergleich</li></ul></div>
+<div class="c"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Abrechenbar ab Monat eins</h3><p>Ein monatlicher KI-Sichtbarkeitsreport ist ein konkretes Ergebnis, das sich verkaufen lässt, ohne eigenes Tool und ohne Zusatzaufwand.</p></div>
+<div class="c"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg></div><h3>Unter Ihrem Logo</h3><p>Zum Start: Reports und Kundenportal in Ihren Farben. Ihr Kunde sieht Ihre Agentur, nicht uns.</p></div>
+<div class="c"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Lokal, nicht nur US</h3><p>Fragen in der Sprache und für die Region Ihrer Kunden, von Wien bis Rotterdam. Genau dort, wo US-Tools dünn sind.</p></div>
 </div>
-<p>Weitere Kundenprojekte: 49 € pro Monat. Monatlich kündbar.</p>
-<div class="note"><strong>Warteliste für Gründungsagenturen:</strong> Nennquote startet in Kürze. Agenturen auf der Warteliste erhalten zum Start ein Angebot mit dauerhaft 40 % Rabatt. Die Eintragung ist kostenlos und unverbindlich; es wird nichts verkauft oder abgerechnet. Tragen Sie sich unten beim Gratis-Audit ein und setzen Sie das Häkchen „Warteliste“.</div>
 </div></section>
 
-<section id="audit"><div class="w">
-<h2>Kostenloses KI-Sichtbarkeits-Audit</h2>
-<p style="color:var(--mut);max-width:640px">Für eine Marke Ihrer Wahl: 10 typische Kundenfragen, gestellt an 3 KI-Assistenten, mit mehreren Läufen. Den Bericht erhalten Sie meist innerhalb weniger Stunden, spätestens nach 24 Stunden, per E-Mail.</p>
+<section id="preise" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="w">
+<div class="sec-head"><p class="kicker">Preise</p><h2>Geplante Preise für Agenturen</h2><p>Monatlich kündbar. Weitere Kundenprojekte je 49 € pro Monat.</p></div>
+<div class="g3">
+<div class="c price"><h3>Start</h3><div class="amt">99 €</div><p class="per">pro Monat, zzgl. USt.</p><ul><li>2 Kundenprojekte</li><li>15 Fragen je Projekt, wöchentlich</li><li>White-label-PDF</li></ul></div>
+<div class="c price hl"><h3>Agentur</h3><div class="amt">249 €</div><p class="per">pro Monat, zzgl. USt.</p><ul><li>6 Kundenprojekte</li><li>Kundenportal mit Ihrem Logo</li><li>Maßnahmenlisten</li></ul></div>
+<div class="c price"><h3>Pro</h3><div class="amt">549 €</div><p class="per">pro Monat, zzgl. USt.</p><ul><li>15 Kundenprojekte</li><li>mehr Fragen und Läufe</li><li>Wettbewerbsvergleich</li></ul></div>
+</div>
+<div class="note"><strong>Gründungsagenturen:</strong> Nennquote startet in Kürze. Agenturen auf der Warteliste erhalten zum Start ein Angebot mit dauerhaft 40 % Rabatt. Die Eintragung ist kostenlos und unverbindlich; es wird nichts verkauft oder abgerechnet. Einfach beim Gratis-Audit das Häkchen „Warteliste“ setzen.</div>
+</div></section>
+
+<section id="audit"><div class="w form-wrap">
+<div class="side">
+<p class="kicker">Kostenlos</p><h2>Prüfen Sie eine Marke Ihrer Wahl</h2>
+<p>Eine Kundenmarke, ein Interessent oder Ihre eigene Agentur: 10 typische Kundenfragen, gestellt an 3 KI-Assistenten, mit mehreren Läufen. Der Report kommt per E-Mail.</p>
+<ul class="ticks" style="flex-direction:column;gap:10px"><li>Keine Kreditkarte, kein Abo</li><li>Bericht meist in wenigen Stunden, in der Regel innerhalb von 24 Stunden</li><li>Ein Klick zur Bestätigung Ihrer E-Mail, dann startet die Messung</li></ul>
+<p style="font-size:15px;margin-top:22px">Erst ansehen? <a href="/beispiel-audit">So sieht der Report aus</a></p>
+</div>
+<div class="form-card">
 <form id="auditform" method="post" action="/api/audit">
 <input type="hidden" name="src" id="src">
-<div><label for="brand">Marke</label><input id="brand" name="brand" required placeholder="z. B. Musterbau GmbH"></div>
-<div><label for="url">Website</label><input id="url" name="url" type="url" required placeholder="https://"></div>
-<div><label for="cat">Branche und Ort</label><input id="cat" name="category" required placeholder="z. B. Photovoltaik, Niederösterreich"></div>
-<div><label for="lang">Sprache der Fragen</label><select id="lang" name="lang"><option>Deutsch</option><option>Englisch</option><option>Niederländisch</option><option>Französisch</option><option>Italienisch</option><option>Spanisch</option><option>Polnisch</option></select></div>
-<div><label for="mail">Geschäftliche E-Mail</label><input id="mail" name="email" type="email" required></div>
-<label class="chk"><input type="checkbox" name="consent" required> Ich bin einverstanden, dass Nennquote meine Angaben zur Erstellung des Audits verarbeitet. Ich erhalte eine Bestätigungs-E-Mail (Double-Opt-in). Weitere E-Mails gibt es nur mit meiner gesonderten Zustimmung. Details in der Datenschutzerklärung.</label>
-<label class="chk"><input type="checkbox" name="marketing"> Optional: Ich möchte gelegentlich Neuigkeiten zu Nennquote erhalten (jederzeit abbestellbar).</label>
+<div class="row"><div><label for="brand">Marke</label><input id="brand" name="brand" required placeholder="z. B. Musterbau GmbH"></div>
+<div><label for="url">Website</label><input id="url" name="url" type="url" required placeholder="https://"></div></div>
+<div><label for="cat">Branche und Ort</label><input id="cat" name="category" required placeholder="z. B. Photovoltaik, Niederösterreich"><div class="hint">Je genauer, desto passender die Fragen. Beispiel: „Steuerberatung für Ärzte, Wien“.</div></div>
+<div class="row"><div><label for="lang">Sprache der Fragen</label><select id="lang" name="lang"><option>Deutsch</option><option>Englisch</option><option>Niederländisch</option><option>Französisch</option><option>Italienisch</option><option>Spanisch</option><option>Polnisch</option></select></div>
+<div><label for="mail">Geschäftliche E-Mail</label><input id="mail" name="email" type="email" required></div></div>
+<label class="chk"><input type="checkbox" name="consent" required> <span>Ich bin einverstanden, dass Nennquote meine Angaben zur Erstellung des Audits verarbeitet. Ich erhalte eine Bestätigungs-E-Mail (Double-Opt-in). Weitere E-Mails gibt es nur mit meiner gesonderten Zustimmung. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
+<label class="chk"><input type="checkbox" name="warteliste" value="ja"> <span>Ja, ich möchte auf die Warteliste für Gründungsagenturen (40 % Rabatt zum Start, unverbindlich).</span></label>
+<label class="chk"><input type="checkbox" name="marketing"> <span>Optional: Ich möchte gelegentlich Neuigkeiten zu Nennquote erhalten (jederzeit abbestellbar).</span></label>
 <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="website2" tabindex="-1" autocomplete="off"></div>
-<label style="display:block;margin:8px 0"><input type="checkbox" name="warteliste" value="ja"> Ja, ich möchte auf die Warteliste für Gründungsagenturen (unverbindlich).</label>
-<button class="btn" type="submit">Audit anfordern</button>
+<button class="btn" type="submit">Kostenloses Audit anfordern</button>
 </form>
+</div>
 </div></section>
 
-<section id="faq"><div class="w">
-<h2>Häufige Fragen</h2>
-<details><summary>Ist das "mein Ranking in ChatGPT"?</summary><p>Nein. Es gibt kein festes Ranking: KI-Antworten ändern sich von Anfrage zu Anfrage. Wir messen, wie häufig eine Marke über viele Anfragen hinweg genannt wird, und zeigen den Trend. Das ist ein Indikator, keine Garantie.</p></details>
-<details><summary>Warum über Schnittstellen und nicht direkt in der App?</summary><p>Das automatische Auslesen der Apps verbieten die Anbieter. Wir nutzen ausschließlich offizielle Schnittstellen und weisen die Abweichungen offen aus.</p></details>
+<section id="faq" style="padding-top:20px"><div class="w faq">
+<div class="sec-head"><h2>Häufige Fragen</h2></div>
+<details><summary>Ist das „mein Ranking in ChatGPT“?</summary><p>Nein. Es gibt kein festes Ranking: KI-Antworten ändern sich von Anfrage zu Anfrage. Wir messen, wie häufig eine Marke über viele Anfragen hinweg genannt wird, und zeigen den Trend. Das ist ein Indikator, keine Garantie.</p></details>
+<details><summary>Warum über Schnittstellen und nicht direkt in der App?</summary><p>Das automatische Auslesen der Apps verbieten die Anbieter. Wir nutzen ausschließlich offizielle Schnittstellen mit Websuche und weisen die Abweichungen offen aus: In unserem Vergleich fanden sich 58 bis 65 % der Marken aus der ChatGPT-App auch in den Schnittstellen-Antworten. <a href="/ratgeber/ki-sichtbarkeit-messen">Mehr zur Methodik</a></p></details>
+<details><summary>Was unterscheidet das Gratis-Audit vom bezahlten Report?</summary><p>Das Audit ist eine einmalige Momentaufnahme mit 3 Läufen je Frage. Im laufenden Report messen wir wöchentlich mit mindestens 8 Läufen je Frage, mit abgestimmten Fragen, Wettbewerbsverlauf und Ihrem Logo. So sehen Sie, ob Maßnahmen wirken.</p></details>
 <details><summary>Kann ich die Reports unter meiner Marke verkaufen?</summary><p>Ja. Alle Pläne enthalten White-label: Ihr Logo, Ihre Farben, ein Kundenportal unter Ihrem Namen.</p></details>
 <details><summary>Welche Sprachen und Länder?</summary><p>Alle großen EU-Sprachen. Die Fragen formulieren wir für Land und Ort Ihrer Kunden.</p></details>
 <details><summary>Hinweis zu KI-Inhalten</summary><p>Reports enthalten von KI-Assistenten erzeugte Aussagen. Bitte prüfen Sie Fakten selbst, bevor Sie sich darauf verlassen.</p></details>
 </div></section>
 
-<footer><div class="w">© Nennquote · <a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber: KI-Sichtbarkeit messen</a> · <a href="/studie/agenturen-ki-empfehlungen">Studie: Welche Agenturen nennt die KI?</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div></footer>
+<footer><div class="w"><span>© Nennquote · Wien · <a href="mailto:kontakt@nennquote.com">kontakt@nennquote.com</a></span>
+<span><a href="/beispiel-audit">Beispiel-Report</a><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/studie/agenturen-ki-empfehlungen">Studie</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span></div></footer>
 <script>
 // Herkunft der Anfrage ohne Cookies/Speicher: nur aus der aktuellen URL bzw. dem Referrer.
 (function(){var q=new URLSearchParams(location.search),v=q.get("utm_source")?q.get("utm_source")+"/"+(q.get("utm_campaign")||""):q.get("src")||(q.get("gclid")?"google-ads":"");
