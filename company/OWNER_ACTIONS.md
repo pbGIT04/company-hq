@@ -70,7 +70,7 @@ Die Seite ist live, hat aber 0 echte Anfragen, weil noch kein Kanal Besucher bri
 - Anleitung: 1) search.google.com/search-console → Property hinzufügen → „Domain“ → nennquote.com → den angezeigten TXT-Eintrag bei IONOS unter Domain → DNS als TXT-Eintrag für @ anlegen → Bestätigen. 2) Sitemap eintragen: https://www.nennquote.com/sitemap.xml. 3) bing.com/webmasters → „Aus Google Search Console importieren“. 4) Im Chat „Search Console da“ schreiben.
 - Danach: Ich werte wöchentlich Suchbegriffe und Klicks aus (falls du mir Lesezugriff gibst, sonst per Screenshot im Wochenreport).
 
-**ACTION REQUIRED – D2: Google-Ads-Test, gestuft, max. 150 € (aus Tranche 2) – JETZT STARTKLAR (Redesign live seit 17.12.)** – Paul hat 17.12. zugestimmt („wenn du sagst wir brauchen das“).
+**ACTION REQUIRED – D2: Google-Ads-Test, gestuft, max. 150 € (aus Tranche 2) – ERLEDIGT: live seit 17.12. 21:10 Wien (1 Kampagne/1 Anzeigengruppe, Details in GOOGLE_ADS_KAMPAGNE.md „Ist-Stand“); laufend: montags Screenshot der Keyword-Ansicht** – Paul hat 17.12. zugestimmt („wenn du sagst wir brauchen das“).
 - Warum: Schnellster ehrlicher Test, ob Agenturen das Audit wollen. 3 Testzellen (Tool, Agentur, Vergleich) à 25 €, 5 €/Tag; Zelle ohne bestätigte Anfrage nach 25 € wird pausiert, nachgelegt nur bei ≤ 40 € je bestätigter Anfrage, hart Schluss bei 150 €.
 - Zeit: ca. 15 Min. einmalig, dann montags 1 Screenshot · Kosten: max. 150 € · Risiko: Geld weg ohne Signal (begrenzt)
 - Anleitung: product/ads/GOOGLE_ADS_KAMPAGNE.md, Abschnitt „Klickanleitung“ (Schritte 1–11, alle Texte zum Kopieren drin). Danach im Thread „Ads live“ schreiben.

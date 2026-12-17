@@ -4,3 +4,6 @@
 - `analyse.py <raw.json> <summary.json> <app/web/studie/agenturen-ki-empfehlungen.html>` führt Namensvarianten zusammen (Claude Sonnet), filtert Nicht-Agenturen und erzeugt die Seite.
 - Rohdaten: `/mnt/project-files/research/studie_agenturen/`.
 - Seite erst veröffentlichen, wenn alle Städte vollständig gemessen sind (sonst verzerrt). Danach Links in index.html, sitemap.xml, llms.txt, Ratgeber-Navigation ergänzen.
+
+## Stadtseiten
+`python3 stadtseiten.py <raw.json> <summary.json> ../web/studie` erzeugt je Stadt /studie/ki-agentur-empfehlungen-<stadt> (ohne API-Aufrufe). Nach jeder neuen Studienausgabe neu erzeugen.

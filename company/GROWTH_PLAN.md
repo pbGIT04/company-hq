@@ -28,7 +28,7 @@ Stand: 2026-12-17 · Owner: CEO-Agent · Ziel bis Gate 1 (Woche 8, ca. 08.02.202
 
 ## Nächste Inhalte (Claude, ohne Freigabe)
 1. ~~„GEO-Tools für Agenturen im Vergleich“~~ gebaut 17.12. (/ratgeber/geo-tools-vergleich, PR 11), Preise quartalsweise prüfen
-2. Stadtseiten aus der Studie (Wien, Berlin, München …)
+2. ~~Stadtseiten aus der Studie~~ gebaut 17.12. (8 Seiten /studie/ki-agentur-empfehlungen-<stadt>, PR 12; Generator app/studie/stadtseiten.py)
 3. Beispiel-Audit (anonymisiert) als Seite, damit Besucher das Ergebnis vor dem Formular sehen
 
 ## Umsatzpfad (17.12., Paul: „so schnell wie möglich an Umsätze“)

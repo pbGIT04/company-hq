@@ -3,6 +3,7 @@ Nutzung: python3 analyse.py <raw.json> <summary.json> <seite.html>"""
 import json, sys, os, re, collections, urllib.parse, html, datetime
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "audit"))
 import audit
+from stadtseiten import slug as stadt_slug
 
 ENG = ["ChatGPT (API)", "Perplexity (API)", "Claude (API)"]
 SHORT = {"ChatGPT (API)": "ChatGPT", "Perplexity (API)": "Perplexity", "Claude (API)": "Claude"}
@@ -93,7 +94,8 @@ def page(s):
         sections.append(f'''<h2 id="{e(c["city"].lower())}">{e(c["city"])}</h2>
 <p>{c["answers"]} Antworten ausgewertet · {c["distinct_agencies"]} verschiedene Agenturen genannt · im Schnitt {str(round(c["avg_agencies_per_answer"], 1)).replace(".", ",")} Agenturen pro Antwort</p>
 <table><tr><th>#</th><th>Agentur</th><th>Nennquote gesamt</th><th>ChatGPT</th><th>Perplexity</th><th>Claude</th></tr>{rows}</table>
-<p class="meta">Meistzitierte Quellen: {doms}</p>''')
+<p class="meta">Meistzitierte Quellen: {doms}</p>
+<p><a href="/studie/{stadt_slug(c["city"])}">Alle Ergebnisse für {e(c["city"])}: je Frage, je Assistent, alle genannten Agenturen →</a></p>''')
     date = datetime.date.today().strftime("%d.%m.%Y")
     faq = [
         ("Ist das ein Ranking der besten Agenturen?", "Nein. Die Studie misst nur, wie häufig KI-Assistenten eine Agentur auf typische Fragen nennen. Über die Qualität einer Agentur sagt das nichts aus."),
@@ -116,7 +118,7 @@ def page(s):
 <script type="application/ld+json">{faq_ld}</script>
 </head><body>
 <header><div class="w"><a class="logo" href="/">Nenn<span>quote</span></a>
-<nav><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/#preise">Preise</a><a href="/?src=studie#audit">Gratis-Audit</a></nav></div></header>
+<nav><a href="/beispiel-audit">Beispiel-Report</a><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/#preise">Preise</a><a href="/?src=studie#audit">Gratis-Audit</a></nav></div></header>
 <article class="w">
 <p class="kicker">Nennquote-Studie · Dezember 2026</p>
 <h1>Welche Agenturen empfehlen ChatGPT, Perplexity und Claude?</h1>
