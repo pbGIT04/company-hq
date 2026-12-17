@@ -93,7 +93,7 @@ def page(s):
         doms = ", ".join(f'{e(d["domain"])} ({pct(d["share"])})' for d in c["top_domains"][:6])
         sections.append(f'''<h2 id="{e(c["city"].lower())}">{e(c["city"])}</h2>
 <p>{c["answers"]} Antworten ausgewertet · {c["distinct_agencies"]} verschiedene Agenturen genannt · im Schnitt {str(round(c["avg_agencies_per_answer"], 1)).replace(".", ",")} Agenturen pro Antwort</p>
-<table><tr><th>#</th><th>Agentur</th><th>Nennquote gesamt</th><th>ChatGPT</th><th>Perplexity</th><th>Claude</th></tr>{rows}</table>
+<div style="overflow-x:auto"><table><tr><th>#</th><th>Agentur</th><th>Nennquote gesamt</th><th>ChatGPT</th><th>Perplexity</th><th>Claude</th></tr>{rows}</table></div>
 <p class="meta">Meistzitierte Quellen: {doms}</p>
 <p><a href="/studie/{stadt_slug(c["city"])}">Alle Ergebnisse für {e(c["city"])}: je Frage, je Assistent, alle genannten Agenturen →</a></p>''')
     date = datetime.date.today().strftime("%d.%m.%Y")
