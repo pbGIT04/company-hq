@@ -79,6 +79,7 @@ def city_page(c, rs, s, allc):
 <link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">{art_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script>
 </head><body>
 <header><div class="w"><a class="logo" href="/">Nenn<span>quote</span></a>
 <nav><a href="/studie/agenturen-ki-empfehlungen">Studie</a><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/#preise">Preise</a><a href="/?src={src}#audit">Gratis-Audit</a></nav></div></header>
