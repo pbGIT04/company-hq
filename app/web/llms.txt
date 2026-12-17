@@ -8,5 +8,6 @@
 
 ## Seiten
 - [Startseite und Gratis-Audit](https://www.nennquote.com/): Produkt, Methodik, Preise, FAQ
+- [Beispiel-Report](https://www.nennquote.com/beispiel-audit): vollständiges KI-Sichtbarkeits-Audit aus echten Messdaten (Buchhaltungssoftware, Marke anonymisiert)
 - [Ratgeber: KI-Sichtbarkeit messen](https://www.nennquote.com/ratgeber/ki-sichtbarkeit-messen): Leitfaden für Agenturen mit Daten aus 480 Testabfragen
 - [Studie: Welche Agenturen empfehlen KI-Assistenten?](https://www.nennquote.com/studie/agenturen-ki-empfehlungen): 381 Abfragen in Wien, Graz, Linz, Salzburg, Berlin, München, Hamburg, Zürich (Dezember 2026)
