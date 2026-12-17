@@ -81,6 +81,15 @@ Die Seite ist live, hat aber 0 echte Anfragen, weil noch kein Kanal Besucher bri
 - Anleitung: Konten anlegen bei OMR Reviews (omr.com/de/reviews, „Produkt eintragen“) und AlternativeTo. Texte, Logo und Kategorie liefere ich in product/verzeichnisse/ (folgt).
 - Danach: Ich halte die Profile aktuell.
 
+## Bündel E – Morgen früh (18.12.2026, ca. 20 Min., 0 €)
+
+**ACTION REQUIRED – E1: PR 15 mergen** (1 Klick) – https://github.com/pbGIT04/company-hq/pull/15: Ratgeber „In ChatGPT gefunden werden“ (zielt auf denselben Suchbegriff wie die Ads) + Vergleichsseite um SE Visible, Rankscale, blinq erweitert.
+
+**ACTION REQUIRED – E2: Eintrag bei Capterra** (ca. 10 Min., 0 €) – ein Eintrag erscheint auch auf GetApp und Software Advice; KI-Assistenten zitieren diese Portale oft.
+- Anleitung: Google „Capterra vendor sign up“ → kostenloses Basis-Listing (kein PPC/Bezahlplan wählen) → Konto mit kontakt@nennquote.com → Texte + Logo aus product/verzeichnisse/PROFILTEXTE.md → Kategorie „SEO Software“ bzw. „AI visibility“. Im Thread „Capterra drin“ schreiben.
+
+**ACTION REQUIRED – E3: Eintrag bei SaaSHub** (ca. 5 Min., 0 €) – saashub.com → „Submit a product“ → gleiche Texte; als Alternativen Peec AI, Otterly.AI, Profound angeben.
+
 ## Danach – laufend (15–30 Min./Woche)
 Wochenreport lesen, gebündelte Freigaben erteilen.
 
