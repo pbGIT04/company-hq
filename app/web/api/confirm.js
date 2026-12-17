@@ -19,7 +19,8 @@ module.exports = async (req, res) => {
   const d = JSON.parse(raw);
   d.confirmed_at = new Date().toISOString();
   await redis("RPUSH", "queue:audit", JSON.stringify(d));
-  if (d.waitlist) await redis("HSET", "waitlist", d.email, JSON.stringify({ brand: d.brand, url: d.url, at: d.confirmed_at, marketing: d.marketing }));
+  await redis("HINCRBY", "stats:confirmed", d.src || "direkt", 1);
+  if (d.waitlist) await redis("HSET", "waitlist", d.email, JSON.stringify({ brand: d.brand, url: d.url, at: d.confirmed_at, marketing: d.marketing, src: d.src }));
   let joinToken = "";
   if (!d.waitlist) {
     joinToken = crypto.randomBytes(24).toString("base64url");

@@ -16,6 +16,7 @@ module.exports = async (req, res) => {
     brand: clip(b.brand, 120), url: clip(b.url, 300), category: clip(b.category, 160),
     lang: LANGS.includes(b.lang) ? b.lang : "Deutsch", email: clip(b.email, 200).toLowerCase(),
     marketing: !!b.marketing, waitlist: !!b.warteliste, consent: !!b.consent,
+    src: clip(b.src, 80).replace(/[^\w.:/-]/g, "") || "direkt",
   };
   if (!d.brand || !d.category || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !/^https?:\/\//.test(d.url) || !d.consent)
     return res.status(400).send(page("Angaben unvollständig", "", {
@@ -31,6 +32,7 @@ module.exports = async (req, res) => {
       tone: "warn", icon: "clock", lead: "Für diese E-Mail-Adresse oder diesen Anschluss kamen heute schon mehrere Anfragen. Bitte versuchen Sie es morgen erneut.",
     }));
 
+  await redis("HINCRBY", "stats:requests", d.src, 1);
   const token = crypto.randomBytes(24).toString("base64url");
   d.requested_at = new Date().toISOString();
   await redis("SET", `pending:${token}`, JSON.stringify(d), "EX", 172800);

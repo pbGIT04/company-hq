@@ -50,16 +50,22 @@ def send(to, subject, body_html, body_text):
     urllib.request.urlopen(req, timeout=60).read()
 
 
+PILOT = ("Wir suchen 10 Gründungsagenturen für einen Pilot: wöchentliche Messung für Ihre Kundenmarken, "
+         "Reports unter Ihrem Logo, Einrichtung durch uns, dauerhaft 40 % unter Listenpreis. "
+         "Interesse? Antworten Sie einfach mit „Pilot“, dann schicken wir Ihnen die Konditionen. Unverbindlich.")
+
+
 def audit_mail(brand, link):
     b = html.escape(brand)
     l = html.escape(link)
     body_html = (f"<p>Guten Tag,</p><p>Ihr kostenloses Audit für <b>{b}</b> ist fertig. Sie können es hier ansehen:</p>"
                  f'<p><a href="{l}">{l}</a></p>'
                  "<p>Der Link ist 30 Tage gültig.</p>"
-                 "<p>Fragen oder Anmerkungen? Antworten Sie einfach auf diese E-Mail.</p><p>Viele Grüße<br>Nennquote</p>")
+                 "<p>Fragen oder Anmerkungen? Antworten Sie einfach auf diese E-Mail.</p>"
+                 f"<p><b>Für Agenturen:</b> {PILOT}</p><p>Viele Grüße<br>Nennquote</p>")
     body_text = (f"Guten Tag,\n\nIhr kostenloses Audit für {brand} ist fertig. Sie können es hier ansehen:\n\n{link}\n\n"
                  "Der Link ist 30 Tage gültig.\n\nFragen oder Anmerkungen? Antworten Sie einfach auf diese E-Mail.\n\n"
-                 "Viele Grüße\nNennquote\n")
+                 f"Für Agenturen: {PILOT}\n\nViele Grüße\nNennquote\n")
     return body_html, body_text
 
 
