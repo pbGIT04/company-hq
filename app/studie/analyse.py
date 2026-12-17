@@ -116,7 +116,7 @@ def page(s):
 <script type="application/ld+json">{faq_ld}</script>
 </head><body>
 <header><div class="w"><a class="logo" href="/">Nenn<span>quote</span></a>
-<nav><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/#preise">Preise</a><a href="/#audit">Gratis-Audit</a></nav></div></header>
+<nav><a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber</a><a href="/#preise">Preise</a><a href="/?src=studie#audit">Gratis-Audit</a></nav></div></header>
 <article class="w">
 <p class="kicker">Nennquote-Studie · Dezember 2026</p>
 <h1>Welche Agenturen empfehlen ChatGPT, Perplexity und Claude?</h1>
@@ -133,7 +133,7 @@ def page(s):
 <div class="note"><b>Was heißt das für Agenturen?</b> Wer bei KI-Assistenten genannt werden will (für sich selbst oder für Kunden), muss dort präsent sein, wo die Assistenten nachsehen, und die Wirkung über viele Läufe messen, nicht über einen Screenshot.</div>
 <p>Springen zu: {toc}</p>
 {"".join(sections)}
-<div class="cta"><h2>Wie oft nennt die KI Ihre Kunden?</h2><p>Dieselbe Messung für eine Marke Ihrer Wahl: 10 Kundenfragen, 3 Assistenten, mehrere Läufe, mit Wettbewerbern und Quellen. Kostenlos.</p><a class="btn" href="/#audit">Gratis-Audit anfordern</a></div>
+<div class="cta"><h2>Wie oft nennt die KI Ihre Kunden?</h2><p>Dieselbe Messung für eine Marke Ihrer Wahl: 10 Kundenfragen, 3 Assistenten, mehrere Läufe, mit Wettbewerbern und Quellen. Kostenlos.</p><a class="btn" href="/?src=studie#audit">Gratis-Audit anfordern</a></div>
 <h2>Methodik</h2>
 <p>Pro Stadt dieselben {len(s["questions"])} Fragen auf Deutsch:</p><ul>{qs}</ul>
 <p>Jede Frage wurde {s["runs"]}-mal an ChatGPT (OpenAI gpt-5.4-mini mit Websuche), Perplexity (Agent API) und Claude (Haiku 5.5 mit Websuche) gestellt. Ausgewertet: {s["n_ok"]} von {s["n_total"]} Abfragen (Rest: Ratenlimits der Anbieter). Genannte Namen wurden per KI extrahiert, Schreibvarianten zusammengeführt und Plattformen, Tools und Verzeichnisse herausgefiltert. Die Nennquote ist der Anteil der Antworten, in denen eine Agentur vorkommt. Antworten über die Schnittstellen weichen von den Apps teilweise ab; in einem früheren Vergleich fanden sich 58 bis 65 % der Marken aus der ChatGPT-App auch in den API-Antworten (<a href="/ratgeber/ki-sichtbarkeit-messen">mehr dazu</a>). Die Werte sind eine Momentaufnahme mit Zufallsschwankung.</p>

@@ -85,6 +85,7 @@ footer{padding:36px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 <h2>Kostenloses KI-Sichtbarkeits-Audit</h2>
 <p style="color:var(--mut);max-width:640px">Für eine Marke Ihrer Wahl: 10 typische Kundenfragen, gestellt an 3 KI-Assistenten, mit mehreren Läufen. Den Bericht erhalten Sie meist innerhalb weniger Stunden, spätestens nach 24 Stunden, per E-Mail.</p>
 <form id="auditform" method="post" action="/api/audit">
+<input type="hidden" name="src" id="src">
 <div><label for="brand">Marke</label><input id="brand" name="brand" required placeholder="z. B. Musterbau GmbH"></div>
 <div><label for="url">Website</label><input id="url" name="url" type="url" required placeholder="https://"></div>
 <div><label for="cat">Branche und Ort</label><input id="cat" name="category" required placeholder="z. B. Photovoltaik, Niederösterreich"></div>
@@ -108,5 +109,11 @@ footer{padding:36px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 </div></section>
 
 <footer><div class="w">© Nennquote · <a href="/ratgeber/ki-sichtbarkeit-messen">Ratgeber: KI-Sichtbarkeit messen</a> · <a href="/studie/agenturen-ki-empfehlungen">Studie: Welche Agenturen nennt die KI?</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div></footer>
+<script>
+// Herkunft der Anfrage ohne Cookies/Speicher: nur aus der aktuellen URL bzw. dem Referrer.
+(function(){var q=new URLSearchParams(location.search),v=q.get("utm_source")?q.get("utm_source")+"/"+(q.get("utm_campaign")||""):q.get("src")||(q.get("gclid")?"google-ads":"");
+if(!v&&document.referrer){try{var h=new URL(document.referrer).hostname;if(h.indexOf("nennquote")<0)v="ref:"+h}catch(e){}}
+document.getElementById("src").value=(v||"direkt").slice(0,80)})();
+</script>
 </body>
 </html>
