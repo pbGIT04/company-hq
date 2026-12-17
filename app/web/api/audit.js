@@ -2,16 +2,17 @@
 const crypto = require("crypto");
 const { redis } = require("../lib/store");
 const { sendMail } = require("../lib/mail");
-const { esc, page } = require("../lib/page");
+const { esc, page, sentPage } = require("../lib/page");
 
 const LANGS = ["Deutsch", "Englisch", "Niederländisch", "Französisch", "Italienisch", "Spanisch", "Polnisch"];
 const clip = (v, n) => String(v || "").trim().slice(0, n);
+const d0 = (v) => clip(v, 120);
 
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   if (req.method !== "POST") return res.status(405).send(page("Nicht erlaubt", ""));
   const b = req.body || {};
-  if (b.website2) return res.status(200).send(page("Danke", "<p>Bitte prüfen Sie Ihr Postfach.</p>")); // Honeypot
+  if (b.website2) return res.status(200).send(sentPage({ brand: d0(b.brand), email: d0(b.email) })); // Honeypot
   const d = {
     brand: clip(b.brand, 120), url: clip(b.url, 300), category: clip(b.category, 160),
     lang: LANGS.includes(b.lang) ? b.lang : "Deutsch", email: clip(b.email, 200).toLowerCase(),
@@ -33,8 +34,12 @@ module.exports = async (req, res) => {
   const link = `${process.env.SITE_URL || "https://nennquote.com"}/api/confirm?t=${token}`;
   await sendMail({
     to: d.email, subject: "Bitte bestätigen: Ihr Nennquote-Audit",
-    html: `<p>Guten Tag,</p><p>Sie haben ein kostenloses Audit für <b>${esc(d.brand)}</b> angefordert. Bitte bestätigen Sie Ihre E-Mail-Adresse:</p>
-<p><a href="${link}">Audit bestätigen</a></p><p>Der Link gilt 48 Stunden. Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.</p><p>Nennquote</p>`,
+    html: `<div style="font:16px/1.55 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14202b;max-width:520px;margin:0 auto;padding:24px">
+<p style="font-weight:700;font-size:18px;margin:0 0 20px">Nenn<span style="color:#1f6f5c">quote</span></p>
+<p>Guten Tag,</p><p>Sie haben ein kostenloses KI-Sichtbarkeits-Audit für <b>${esc(d.brand)}</b> angefordert. Bitte bestätigen Sie Ihre E-Mail-Adresse, dann starten wir:</p>
+<p style="margin:26px 0"><a href="${link}" style="background:#1f6f5c;color:#fff;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block">Audit bestätigen</a></p>
+<p style="color:#5b6875;font-size:14px">Der Link gilt 48 Stunden. Den Bericht erhalten Sie danach meist innerhalb weniger Stunden. Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.</p>
+<p style="color:#5b6875;font-size:14px">Nennquote</p></div>`,
   });
-  return res.status(200).send(page("Fast geschafft", "<p>Wir haben Ihnen eine E-Mail geschickt. Bitte klicken Sie auf den Bestätigungslink. Danach erhalten Sie Ihr Audit in der Regel innerhalb von 24 Stunden.</p>"));
+  return res.status(200).send(sentPage(d));
 };
