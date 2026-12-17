@@ -38,7 +38,7 @@ main{flex:1;padding:24px 18px 48px}
 .badge.warn{background:var(--warn2)}.badge.warn svg{stroke:var(--warn)}
 h1{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;text-align:center}
 .lead{text-align:center;color:var(--mut);margin:0 auto 26px;max-width:460px}
-.lead strong{color:var(--ink);word-break:break-all}
+.lead strong{color:var(--ink);overflow-wrap:anywhere}
 .steps{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
 .steps:before{content:"";position:absolute;top:15px;left:16.6%;right:16.6%;height:2px;background:var(--line)}
 .steps li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;font-size:13px;color:var(--mut)}
@@ -59,6 +59,7 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;text-al
 .actions{text-align:center;margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
 .btn.sec{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.join p{font-size:15px;color:var(--mut);margin:0 0 14px}.join .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .small{font-size:13px;color:var(--mut);text-align:center;margin:18px 0 0}
 .small a{color:var(--mut)}
 footer{padding:22px;text-align:center;color:var(--mut);font-size:13px}footer a{color:var(--mut)}

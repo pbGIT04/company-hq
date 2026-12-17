@@ -1,4 +1,5 @@
 // GET /api/confirm?t=…: Anfrage bestätigen und in die Audit-Warteschlange stellen.
+const crypto = require("crypto");
 const { redis } = require("../lib/store");
 const { esc, page, ICONS } = require("../lib/page");
 
@@ -19,6 +20,11 @@ module.exports = async (req, res) => {
   d.confirmed_at = new Date().toISOString();
   await redis("RPUSH", "queue:audit", JSON.stringify(d));
   if (d.waitlist) await redis("HSET", "waitlist", d.email, JSON.stringify({ brand: d.brand, url: d.url, at: d.confirmed_at, marketing: d.marketing }));
+  let joinToken = "";
+  if (!d.waitlist) {
+    joinToken = crypto.randomBytes(24).toString("base64url");
+    await redis("SET", `join:${joinToken}`, JSON.stringify({ email: d.email, brand: d.brand, url: d.url, marketing: d.marketing }), "EX", 604800);
+  }
   return res.status(200).send(page("Bestätigt: Ihr Audit läuft", `
 <div class="time">${ICONS.clock}<span><strong>Meist in wenigen Stunden in Ihrem Postfach</strong>, spätestens innerhalb von 24 Stunden. Sie müssen nichts weiter tun und können diese Seite schließen.</span></div>
 <div class="box"><h2>Das steht in Ihrem Audit</h2><ul>
@@ -26,7 +32,10 @@ module.exports = async (req, res) => {
 <li><span><strong>Wettbewerber</strong>, die die Assistenten stattdessen empfehlen</span></li>
 <li><span><strong>Zitierte Quellen</strong>: welche Websites die Assistenten heranziehen und ob die eigene dabei ist</span></li>
 </ul></div>
-${d.waitlist ? '<div class="box"><h2>Warteliste</h2><ul><li><span>Sie stehen unverbindlich auf der Warteliste für Gründungsagenturen und erhalten zum Start ein Angebot mit dauerhaft 40 % Rabatt.</span></li></ul></div>' : ""}
+${d.waitlist ? '<div class="box"><h2>Warteliste</h2><ul><li><span>Sie stehen unverbindlich auf der Warteliste für Gründungsagenturen und erhalten zum Start ein Angebot mit dauerhaft 40 % Rabatt.</span></li></ul></div>' : `
+<form class="box join" method="post" action="/api/join"><h2>Für Agenturen: 40 % Gründungsrabatt sichern</h2>
+<p>Nennquote startet in Kürze mit wöchentlichen White-label-Reports. Auf der Warteliste erhalten Sie zum Start ein Angebot mit dauerhaft 40 % Rabatt. Kostenlos und unverbindlich.</p>
+<input type="hidden" name="t" value="${joinToken}"><button class="btn" type="submit">Auf die Warteliste setzen</button></form>`}
 <p class="small">Tipp: Speichern Sie „Nennquote“ als Kontakt, damit der Bericht nicht im Spam landet.</p>`, {
     icon: "check", step: 2,
     lead: `Danke! Wir erstellen jetzt das KI-Sichtbarkeits-Audit für <strong>${esc(d.brand)}</strong> und schicken es an ${esc(d.email)}.`,
