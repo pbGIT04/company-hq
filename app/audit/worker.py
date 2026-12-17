@@ -1,10 +1,11 @@
 """Audit-Worker: holt bestätigte Anfragen aus der Warteschlange, erstellt das Audit
-und schickt den HTML-Bericht per E-Mail. Läuft alle 6 Stunden als Claude Scheduled Task, max. MAX_JOBS pro Lauf.
+legt den HTML-Bericht 30 Tage unter einem Zufallslink ab und schickt den Link per E-Mail
+(kein HTML-Anhang: Anhänge und nackte HTML-Mails landen bei neuen Domains oft im Spam). Läuft alle 6 Stunden als Claude Scheduled Task, max. MAX_JOBS pro Lauf.
 
 Umgebungsvariablen: OPENAI_API_KEY, PERPLEXITY_API_KEY, GEO_ANTHROPIC_API_KEY,
-UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, RESEND_API_KEY, optional MAIL_FROM, MAX_JOBS.
+UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, RESEND_API_KEY, optional MAIL_FROM, MAIL_REPLY_TO, SITE_URL, MAX_JOBS.
 """
-import base64, html, json, os, sys, urllib.request
+import html, json, os, secrets, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit  # noqa: E402
@@ -32,15 +33,34 @@ def redis(*cmd):
     return json.load(urllib.request.urlopen(req, timeout=30))["result"]
 
 
-def send(to, subject, body_html, filename, attachment_html):
+def wrap_html(inner):
+    return ('<!doctype html><html lang="de"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Nennquote</title></head>'
+            '<body style="margin:0;padding:24px;font:16px/1.6 Arial,Helvetica,sans-serif;color:#1a1d24;background:#ffffff">'
+            '<div style="max-width:560px">' + inner + '</div></body></html>')
+
+
+def send(to, subject, body_html, body_text):
     payload = {"from": os.environ.get("MAIL_FROM", "Nennquote <audit@nennquote.com>"), "to": [to],
-               "subject": subject, "html": body_html,
-               "attachments": [{"filename": filename,
-                                "content": base64.b64encode(attachment_html.encode()).decode()}]}
+               "reply_to": os.environ.get("MAIL_REPLY_TO", "kontakt@nennquote.com"),
+               "subject": subject, "html": wrap_html(body_html), "text": body_text}
     req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(payload).encode(),
                                  headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"],
                                           "Content-Type": "application/json", "User-Agent": UA})
     urllib.request.urlopen(req, timeout=60).read()
+
+
+def audit_mail(brand, link):
+    b = html.escape(brand)
+    l = html.escape(link)
+    body_html = (f"<p>Guten Tag,</p><p>Ihr kostenloses Audit für <b>{b}</b> ist fertig. Sie können es hier ansehen:</p>"
+                 f'<p><a href="{l}">{l}</a></p>'
+                 "<p>Der Link ist 30 Tage gültig.</p>"
+                 "<p>Fragen oder Anmerkungen? Antworten Sie einfach auf diese E-Mail.</p><p>Viele Grüße<br>Nennquote</p>")
+    body_text = (f"Guten Tag,\n\nIhr kostenloses Audit für {brand} ist fertig. Sie können es hier ansehen:\n\n{link}\n\n"
+                 "Der Link ist 30 Tage gültig.\n\nFragen oder Anmerkungen? Antworten Sie einfach auf diese E-Mail.\n\n"
+                 "Viele Grüße\nNennquote\n")
+    return body_html, body_text
 
 
 def main():
@@ -61,11 +81,11 @@ def main():
                 rep = audit.report(d["brand"], d["url"], d["category"], d["lang"], qs, res)
                 redis("SET", key, rep, "EX", 7 * 86400)
                 print("ok", ok, "von", len(res))
-            b = html.escape(d["brand"])
-            send(d["email"], f"Ihr Nennquote-Audit: {d['brand']}",
-                 f"<p>Guten Tag,</p><p>anbei Ihr kostenloses Audit für <b>{b}</b>. Öffnen Sie die Datei im Browser.</p>"
-                 "<p>Fragen oder Anmerkungen? Antworten Sie einfach auf diese E-Mail.</p><p>Nennquote</p>",
-                 "nennquote-audit.html", rep)
+            # Token bleibt bei Wiederholungen gleich (wird mit d zurück in die Queue gelegt).
+            d.setdefault("view_token", secrets.token_urlsafe(24))
+            redis("SET", "report_view:" + d["view_token"], rep, "EX", 30 * 86400)
+            link = os.environ.get("SITE_URL", "https://nennquote.com") + "/api/report?t=" + d["view_token"]
+            send(d["email"], f"Ihr Nennquote-Audit für {d['brand']}", *audit_mail(d["brand"], link))
             redis("HSET", "audits_done", d["email"] + "|" + d["brand"], d["confirmed_at"])
             redis("DEL", key)
             done += 1

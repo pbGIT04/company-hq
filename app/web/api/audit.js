@@ -32,9 +32,23 @@ module.exports = async (req, res) => {
 
   const link = `${process.env.SITE_URL || "https://nennquote.com"}/api/confirm?t=${token}`;
   await sendMail({
-    to: d.email, subject: "Bitte bestätigen: Ihr Nennquote-Audit",
-    html: `<p>Guten Tag,</p><p>Sie haben ein kostenloses Audit für <b>${esc(d.brand)}</b> angefordert. Bitte bestätigen Sie Ihre E-Mail-Adresse:</p>
-<p><a href="${link}">Audit bestätigen</a></p><p>Der Link gilt 48 Stunden. Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.</p><p>Nennquote</p>`,
+    to: d.email, subject: "Bitte bestätigen Sie Ihre Audit-Anfrage",
+    html: `<p>Guten Tag,</p>
+<p>Sie haben auf nennquote.com ein kostenloses Audit für <b>${esc(d.brand)}</b> angefordert. Bitte bestätigen Sie Ihre E-Mail-Adresse mit diesem Link:</p>
+<p><a href="${link}">${link}</a></p>
+<p>Der Link gilt 48 Stunden. Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.</p>
+<p>Viele Grüße<br>Nennquote</p>`,
+    text: `Guten Tag,
+
+Sie haben auf nennquote.com ein kostenloses Audit für ${d.brand} angefordert. Bitte bestätigen Sie Ihre E-Mail-Adresse mit diesem Link:
+
+${link}
+
+Der Link gilt 48 Stunden. Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.
+
+Viele Grüße
+Nennquote
+`,
   });
   return res.status(200).send(page("Fast geschafft", "<p>Wir haben Ihnen eine E-Mail geschickt. Bitte klicken Sie auf den Bestätigungslink. Danach erhalten Sie Ihr Audit in der Regel innerhalb von 24 Stunden.</p>"));
 };
