@@ -33,3 +33,6 @@ Format: ID · Datum · Entscheidung · Begründung · Alternativen · Stufe · r
 - Paul: „Was du für wichtig hältst aus den 2.000 €, machen wir.“ CEO-Empfehlung: nur Google-Ads-Test max. 300 € jetzt; Anwalt erst bei Verkauf. AlternativeTo Priority Review 25 USD (Paul, 17.12.).
 - API-Guthaben +40 USD (Paul, 17.12.).
 - Pilot-Einladung in jeder Audit-Mail; Gewerbe ab 3 ernsthaften Pilot-Zusagen (Vorschlag, Pauls Regel war 5–10).
+
+## 2026-12-22 – Täglicher Arbeitstermin (AU-007)
+- Mo–Fr 08:07 Wien, ein umsatznaher Schritt je Lauf. Paul hat einen täglichen Termin freigestellt (22.12.), CEO hat sich dafür entschieden. Ergänzt D-007 (bisher möglichst wenige Scheduled Tasks); Läufe bleiben sparsam, ohne Sub-Agents.
