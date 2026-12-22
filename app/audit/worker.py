@@ -90,7 +90,7 @@ def audit_mail(brand, link, sm=None):
     btn = (f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td style="background:#1f6f5c;border-radius:8px">'
            f'<a href="{l}" style="display:inline-block;padding:13px 22px;color:#ffffff;text-decoration:none;font-weight:bold">Audit ansehen</a></td></tr></table>')
     body_html = (f'<p style="margin:0 0 14px">Guten Tag,</p><p style="margin:0 0 14px">Ihr KI-Sichtbarkeits-Audit für <b>{b}</b> ist fertig. '
-                 "Wir haben ChatGPT, Perplexity und Claude 10 typische Kundenfragen mehrfach gestellt und ausgewertet, wer empfohlen wird.</p>"
+                 "Wir haben führenden KI-Assistenten 10 typische Kundenfragen mehrfach gestellt und ausgewertet, wer empfohlen wird.</p>"
                  f"{box}{btn}"
                  "<p style=\"margin:0 0 14px;font-size:14.5px;color:#36424e\">Im Bericht: Nennquote je Assistent, die Wettbewerber, die stattdessen genannt werden, "
                  "das Ergebnis je Frage, die meistzitierten Quellen und konkrete nächste Schritte.</p>"
@@ -144,6 +144,13 @@ def main():
         except Exception as ex:
             d["attempts"] = d.get("attempts", 0) + 1
             redis("RPUSH", "queue:audit" if d["attempts"] < 3 else "queue:failed", json.dumps(d))
+            if d["attempts"] >= 3:  # nicht still versanden lassen: Hinweis an kontakt@
+                try:
+                    send(os.environ.get("ALERT_TO", "kontakt@nennquote.com"), f"Audit fehlgeschlagen: {d['brand']}",
+                         f"<p>Audit für {html.escape(d['brand'])} ist nach 3 Versuchen fehlgeschlagen und liegt in queue:failed.</p><p>Fehler: {html.escape(str(ex)[:300])}</p>",
+                         f"Audit für {d['brand']} nach 3 Versuchen fehlgeschlagen (queue:failed). Fehler: {str(ex)[:300]}")
+                except Exception as ex2:
+                    print("Hinweis-Mail fehlgeschlagen:", str(ex2)[:120])
             print("fehler:", type(ex).__name__, str(ex)[:200])
     print("fertig, Audits:", done)
 
