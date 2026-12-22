@@ -21,6 +21,11 @@ def domain(u):
     return h[4:] if h.startswith("www.") else h
 
 
+def top(cnt, k):
+    """Deterministisch: nach Häufigkeit, bei Gleichstand nach Name."""
+    return sorted(cnt.items(), key=lambda t: (-t[1], t[0].lower()))[:k]
+
+
 def city_page(c, rs, s, allc):
     city, cm = c["city"], c["canon"]
     ans = [(r, {cm.get(b) for b in r["brands"]} - {None}) for r in rs]
@@ -32,7 +37,7 @@ def city_page(c, rs, s, allc):
             continue
         cnt = collections.Counter(x for a in sub for x in a)
         none = sum(1 for a in sub if not a)
-        li = "".join(f"<li>{e(n)}: {k} von {len(sub)} Antworten</li>" for n, k in cnt.most_common(5))
+        li = "".join(f"<li>{e(n)}: {k} von {len(sub)} Antworten</li>" for n, k in top(cnt, 5))
         qblocks.append(f'<h3>{e(topic)}</h3><p class="meta">Frage: „{e(s["questions"][qi].format(c=city))}“ · {len(sub)} Antworten'
                        + (f", davon {none} ohne konkrete Agentur" if none else "") + f'</p><ol>{li}</ol>')
     # pro Assistent Top 3
@@ -40,7 +45,7 @@ def city_page(c, rs, s, allc):
     for en in ENG:
         sub = [a for r, a in ans if r["engine"] == en]
         cnt = collections.Counter(x for a in sub for x in a)
-        top3 = ", ".join(f"{e(n)} ({pct(k / len(sub))})" for n, k in cnt.most_common(3)) if sub else "–"
+        top3 = ", ".join(f"{e(n)} ({pct(k / len(sub))})" for n, k in top(cnt, 3)) if sub else "–"
         eng_rows.append(f"<tr><td>{SHORT[en]}</td><td class='n'>{len(sub)}</td><td class='n'>{len(cnt)}</td><td>{top3}</td></tr>")
     # alle genannten Agenturen
     allcnt = collections.Counter(x for _, a in ans for x in a)
@@ -114,6 +119,7 @@ def city_page(c, rs, s, allc):
 <div class="cta"><h2>Wie oft nennt die KI Ihre Agentur, oder Ihre Kunden?</h2><p>Dieselbe Messung für eine Marke Ihrer Wahl: 10 Kundenfragen, 3 Assistenten, mehrere Läufe, mit Wettbewerbern und zitierten Quellen. Kostenlos und unverbindlich.</p><a class="btn" href="/?src={src}#audit">Gratis-Audit anfordern</a> <a href="/beispiel-audit" style="margin-left:14px">Beispiel-Report ansehen</a></div>
 
 <h2>Alle genannten Agenturen in {e(city)}</h2>
+<p>Ihre Agentur fehlt oder soll öfter genannt werden? <a href="/geo-agenturen#eintragen">Kostenlos ins Verzeichnis der GEO-Agenturen eintragen</a> und ein KI-Audit der eigenen Agentur erhalten.</p>
 <p class="meta">Anzahl der Antworten mit Nennung in Klammern: {all_list}</p>
 
 <h2>Häufige Fragen</h2>

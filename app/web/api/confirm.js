@@ -2,6 +2,7 @@
 const crypto = require("crypto");
 const { redis } = require("../lib/store");
 const { esc, page, ICONS } = require("../lib/page");
+const { sendMail } = require("../lib/mail");
 
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -21,6 +22,14 @@ module.exports = async (req, res) => {
   await redis("RPUSH", "queue:audit", JSON.stringify(d));
   await redis("HINCRBY", "stats:confirmed", d.src || "direkt", 1);
   if (d.waitlist) await redis("HSET", "waitlist", d.email, JSON.stringify({ brand: d.brand, url: d.url, at: d.confirmed_at, marketing: d.marketing, src: d.src }));
+  if (d.listing && d.listing.publish) {
+    await redis("HSET", "dir:applications", d.email, JSON.stringify({ name: d.brand, url: d.url, city: d.listing.city, services: d.listing.services, at: d.confirmed_at }));
+    try {
+      await sendMail({ to: process.env.MAIL_REPLY_TO || "kontakt@nennquote.com", subject: `Neuer Verzeichnis-Antrag: ${d.brand}`,
+        html: `<p>${esc(d.brand)} (${esc(d.listing.city)}) möchte ins GEO-Agenturverzeichnis: ${esc(d.url)}</p><p>Wird von Claude geprüft (Redis dir:applications).</p>`,
+        text: `${d.brand} (${d.listing.city}) möchte ins GEO-Agenturverzeichnis: ${d.url}` });
+    } catch (e) { /* Hinweis-Mail ist optional */ }
+  }
   let joinToken = "";
   if (!d.waitlist) {
     joinToken = crypto.randomBytes(24).toString("base64url");
@@ -35,6 +44,7 @@ module.exports = async (req, res) => {
 <li><span><strong>Zitierte Quellen</strong>: welche Websites die Assistenten heranziehen und ob die eigene dabei ist</span></li>
 <li><span><strong>Konkrete nächste Schritte</strong>, abgeleitet aus den Ergebnissen</span></li>
 </ul></div>
+${d.listing && d.listing.publish ? `<div class="box"><h2>Verzeichniseintrag</h2><ul><li><span>Wir prüfen den Eintrag für ${esc(d.brand)} und veröffentlichen ihn in der Regel innerhalb einer Woche auf <a href="/geo-agenturen">nennquote.com/geo-agenturen</a>. Sie erhalten keine weiteren E-Mails dazu, außer Sie wünschen es.</span></li></ul></div>` : ""}
 ${d.waitlist ? '<div class="box"><h2>Warteliste</h2><ul><li><span>Sie stehen unverbindlich auf der Warteliste für Gründungsagenturen und erhalten zum Start ein Angebot mit dauerhaft 40 % Rabatt.</span></li></ul></div>' : `
 <form class="box join" method="post" action="/api/join"><h2>Für Agenturen: 40 % Gründungsrabatt sichern</h2>
 <p>Nennquote startet in Kürze mit wöchentlichen White-label-Reports. Auf der Warteliste erhalten Sie zum Start ein Angebot mit dauerhaft 40 % Rabatt. Kostenlos und unverbindlich.</p>

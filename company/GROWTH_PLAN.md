@@ -4,7 +4,7 @@ description: Kanäle ohne Kaltakquise, Reihenfolge, Ziele und Abbruchkriterien b
 ---
 # GROWTH_PLAN – erste Agenturen gewinnen ohne Kaltakquise
 
-Stand: 2026-12-17 · Owner: CEO-Agent · Ziel bis Gate 1 (Woche 8, ca. 08.02.2027): ≥ 10 zahlungsbereite Agenturen, vorher ≥ 30 Audits von Agenturen und ≥ 15 Wartelisten-Einträge.
+Stand: 2026-12-17 · Owner: CEO-Agent · Ziel bis Gate 1 (Woche 8, wegen Feiertagen 23.12.–6.1. verschoben auf ca. 22.02.2027): ≥ 10 zahlungsbereite Agenturen, vorher ≥ 30 Audits von Agenturen und ≥ 15 Wartelisten-Einträge.
 
 **Ausgangslage [F, 17.12.]:** Seite live seit 14.12., 1 Audit ausgeliefert (Test), 0 echte Anfragen in 6 Worker-Läufen. Ursache: Die Seite hat noch keinen einzigen Besucherkanal (nicht indexiert, keine Links, keine Werbung).
 
@@ -35,3 +35,6 @@ Stand: 2026-12-17 · Owner: CEO-Agent · Ziel bis Gate 1 (Woche 8, ca. 08.02.202
 1. Jedes Audit endet mit einer unverbindlichen Pilot-Einladung (Antwort „Pilot“ an kontakt@nennquote.com, PR 9).
 2. Ab 3 ernsthaften Pilot-Zusagen: Paul meldet Gewerbe an (B3), Stripe (B4), dann Abrechnung. Pilotpreis: 40 % unter Liste (Agentur-Plan 249 € → ca. 149 €/Monat).
 3. Ads-Test (K4, erst nach Website-/Audit-Überarbeitung) liefert die ersten Agentur-Besucher; Kanalmessung über `src` (stats:requests/stats:confirmed in Redis).
+
+## Feiertage (18.12.)
+23.12.–6.1. kaum Agentur-Aktivität: Ads pausiert 23.12.–6.1., Inhalte/SEO laufen weiter (Indexierung braucht ohnehin Wochen), Ergebnisse dieser Zeit zählen nicht für Abbruchkriterien. Gate 1 um 2 Wochen verschoben.

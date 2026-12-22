@@ -19,6 +19,14 @@ module.exports = async (req, res) => {
     src: clip(b.src, 80).replace(/[^\w.:/-]/g, "") || "direkt",
   };
   if (d.url && !/^https?:\/\//i.test(d.url)) d.url = "https://" + d.url;
+  // Eintrag ins GEO-Agenturverzeichnis (Formular auf /geo-agenturen): Audit der eigenen Agentur + Antrag
+  if (b.listing === "1") {
+    const SERV = ["GEO / KI-Sichtbarkeit", "SEO", "SEA", "Social Media", "Webdesign", "Content"];
+    const sv = [].concat(b.services || []).map(String).filter((x) => SERV.includes(x));
+    d.listing = { city: clip(b.city, 80), services: sv, publish: !!b.publish };
+    if (!d.category && d.listing.city) d.category = `Online-Marketing-Agentur, ${d.listing.city}`;
+    if (!d.listing.city || !d.listing.publish) d.category = "";
+  }
   if (!d.brand || !d.category || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !/^https?:\/\//.test(d.url) || !d.consent)
     return res.status(400).send(page("Angaben unvollständig", "", {
       tone: "warn", lead: "Bitte füllen Sie alle Pflichtfelder aus, geben Sie die Website an und bestätigen Sie die Einwilligung.",

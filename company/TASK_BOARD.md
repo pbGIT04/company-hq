@@ -19,5 +19,6 @@ Status: TODO · DOING · BLOCKED · DONE (nur wenn verifiziert)
 | T-013 | Wachstumsplan ohne Kaltakquise | CEO | DONE | – | GROWTH_PLAN.md |
 | T-014 | Ratgeber + Datenstudie + SEO-Grundlagen | Marketing | DONE | – | PR 7 + PR 8 gemergt 17.12., Studie live |
 | T-015 | Search Console/Bing (DONE 17.12.), Verzeichniskonten (Texte da), Ads-Test | Paul | DOING | Paul | OWNER_ACTIONS Bündel D |
-| T-016 | Vergleichsseite GEO-Tools, Stadtseiten, Beispiel-Audit-Seite | Marketing | TODO | T-014 | |
-| T-017 | Partnerliste + Bewerbungsentwürfe | CEO | TODO | – | nur über Formulare/Programme, keine Kaltmails |
+| T-016 | Vergleichsseite GEO-Tools, Stadtseiten, Beispiel-Audit-Seite | Marketing | DONE | T-014 | PR 10/11/12/15 live |
+| T-017 | Partnerliste + Bewerbungsentwürfe | CEO | DOING | – | research/LISTEN_UND_PARTNER.md; Partnerprogramm erst ab 3 Piloten; GEO-Agenturverzeichnis /geo-agenturen gebaut 22.12. (PR 17), Anträge in Redis dir:applications, Freigabe per app/verzeichnis |
+| T-018 | Formular-Trichter messen, Hürden senken | CTO | DONE | – | PR 16 live 22.12. (stats:ev:*) |
