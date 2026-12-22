@@ -33,6 +33,17 @@ Ehrliche Einschätzung: Ohne zahlende Kunden und ohne fertiges Produkt (Portal/W
 - Ab 3 Pilotkunden: Partnerseite /partner mit 25 % wiederkehrender Provision, Bewerbung über Formular (Inbound, keine Kaltmail).
 - Ab 3 Pilotkunden: Aufnahme in Agentur-Netzwerke prüfen, die Tool-Partner über eigene Formulare aufnehmen.
 
+## C2. Recherche 22.12.: Wie Wettbewerber Agenturen gewinnen
+- **Peec AI** hat ein eigenes **Agentur-Verzeichnis** (peec.ai/agency-directory): Agenturen bewerben sich per Formular um einen Eintrag, Unternehmen lassen sich mit Agenturen „matchen“. Dazu Agentur-Partnerprogramm, Creator-Programm, Empfehlungsprogramm. Quelle: peec.ai/partnerships, abgerufen 22.12.2026.
+- **SE Ranking** und **Semrush** führen ebenfalls öffentliche Agenturverzeichnisse nach Land (z. B. seranking.com/de/agencies/location/austria).
+- Folgerung: Ein Verzeichnis ist ein Inbound-Kanal, bei dem Agenturen von sich aus kommen (kein Kaltkontakt), und zugleich genau unsere Zielgruppe.
+
+**Vorschlag (nächster Bau, 0 €): „GEO-Agenturen im DACH-Raum“ auf nennquote.com**
+- Agenturen tragen sich per Formular ein (Leistung GEO/KI-Sichtbarkeit, Stadt, Website). Jeder Eintrag bekommt kostenlos ein Audit der eigenen Agentur und den Messwert „Wie oft nennt die KI Ihre Agentur?“ aus unserer Studie, falls vorhanden.
+- Veröffentlichung erst nach Prüfung (Claude), nur mit Einwilligung; keine Bewertungen, keine Rangfolge nach Bezahlung.
+- Verknüpft mit den Stadtseiten der Studie (Agenturen, die dort genannt sind, finden ihren Wert und können sich eintragen).
+- Messgröße: Einträge/Woche, daraus Audits und Pilot-Interesse.
+
 ## D. Was Claude selbst weiter macht (ohne Paul)
 - Vergleichsseite um weitere Tools aus den Listen erweitern (SE Visible, Rankscale, blinq), Preise mit Quelle.
 - Wöchentliche Auswertung Ads + Search Console + Vercel Analytics im Wochenreport.
