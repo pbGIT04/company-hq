@@ -36,3 +36,7 @@ Format: ID · Datum · Entscheidung · Begründung · Alternativen · Stufe · r
 
 ## 2026-12-22 – Täglicher Arbeitstermin (AU-007)
 - Mo–Fr 08:07 Wien, ein umsatznaher Schritt je Lauf. Paul hat einen täglichen Termin freigestellt (22.12.), CEO hat sich dafür entschieden. Ergänzt D-007 (bisher möglichst wenige Scheduled Tasks); Läufe bleiben sparsam, ohne Sub-Agents.
+
+## 2026-12-22 – Zweite Einnahmequelle: KI-Branchenreports
+- Entscheidung (Stufe 0): Branchenreports aus den eigenen KI-Messungen, erster Test HR-Software. Verworfen: Apify-Marktplatz, E-Rechnungs-Konverter, E-Books. Begründung, Abbruchkriterium und Quellen: product/branchenreport/ENTSCHEIDUNG.md.
+- Offen (Stufe 2, Paul): Preis 290 € netto auf der Studienseite zeigen.
