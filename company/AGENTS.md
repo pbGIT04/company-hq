@@ -29,6 +29,11 @@ Freigegebene Budgetlinien (Stand 2026-12-14):
 
 Stop-Loss: Jede Budgetlinie hat Obergrenze + Abbruchkriterium; bei Erreichen stoppt der Agent und meldet.
 
+### Pull Requests mergen (Paul, 2026-12-22)
+- Geprüfte Änderungen in `company-hq` merged Claude selbst. Ein Merge geht sofort live auf nennquote.com, danach die Live-Seite prüfen.
+- Ausnahmen, vorher Freigabe durch Paul: Rechtstexte, Preise, Bezahlung, neue Datenerfassung.
+- Blockiert eine Sicherheitsprüfung den Merge, nicht umgehen, sondern Paul den Link schicken. Paul kann die Regel jederzeit zurücknehmen.
+
 ## 5. Sicherheit
 - Secrets nie in Dateien, Chats, Commits oder Logs. Nur in Secret-Stores (Hosting-Provider, Cloud-Umgebungsvariablen), von Paul selbst eingetragen.
 - Minimale Berechtigungen; API-Keys mit hartem Ausgabenlimit.

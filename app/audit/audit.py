@@ -45,11 +45,41 @@ def perplexity(prompt):
 
 ENGINES = {"ChatGPT (API)": openai, "Perplexity (API)": perplexity, "Claude (API)": lambda p: claude(p, search=True)}
 
+def openai_plain(prompt, max_tokens=1200):
+    d = _post("https://api.openai.com/v1/responses", {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+              {"model": "gpt-5.4-mini", "input": prompt, "max_output_tokens": max_tokens})
+    return "".join(c.get("text", "") for o in d.get("output", []) if o.get("type") == "message" for c in o.get("content", [])), []
+
+CLAUDE_OK = None  # wird pro Lauf einmal geprüft
+
+def claude_available():
+    """Prüft einmal, ob die Anthropic-API erreichbar ist (z. B. 403 durch Netzwerkrichtlinie)."""
+    global CLAUDE_OK
+    if CLAUDE_OK is None:
+        try:
+            claude("ok", max_tokens=5); CLAUDE_OK = True
+        except Exception as ex:
+            CLAUDE_OK = False
+            print("WARNUNG: Anthropic-API nicht erreichbar, Audit ohne Claude:", str(ex)[:120])
+    return CLAUDE_OK
+
+def helper(prompt, max_tokens=800):
+    """Hilfsaufgaben (Fragen, Markenerkennung): Claude, sonst OpenAI ohne Websuche."""
+    if claude_available():
+        try:
+            return claude(prompt, max_tokens=max_tokens)
+        except Exception:
+            pass
+    return openai_plain(prompt, max_tokens=max_tokens)
+
+def engines():
+    return {k: v for k, v in ENGINES.items() if k != "Claude (API)" or claude_available()}
+
 def make_questions(brand, category, lang):
     p = (f"Erzeuge 10 realistische Fragen, die potenzielle Kunden einem KI-Assistenten stellen, wenn sie einen Anbieter "
          f"in dieser Kategorie suchen: '{category}'. Sprache der Fragen: {lang}. Die Fragen dürfen die Marke '{brand}' NICHT nennen. "
          f"Mischung aus Empfehlungs-, Vergleichs- und Problemfragen. Nur ein JSON-Array mit 10 Strings.")
-    t, _ = claude(p, max_tokens=800)
+    t, _ = helper(p, max_tokens=800)
     return json.loads(t[t.find("["): t.rfind("]") + 1])[:10]
 
 def brands_in(text):
@@ -57,7 +87,7 @@ def brands_in(text):
          "normalisierten Namen ohne Rechtsform.\n\nTEXT:\n" + text[:6000])
     for _ in range(3):
         try:
-            t, _ = claude(p, max_tokens=400)
+            t, _ = helper(p, max_tokens=400)
             return [x.strip() for x in json.loads(t[t.find("["): t.rfind("]") + 1])]
         except Exception:
             time.sleep(2)
@@ -67,12 +97,13 @@ def norm(s): return re.sub(r"[^a-z0-9äöüß]+", " ", s.lower()).strip()
 
 def run(brand, website, category, lang):
     qs = make_questions(brand, category, lang)
-    jobs = [(e, i, r) for e in ENGINES for i in range(len(qs)) for r in range(RUNS)]
+    eng = engines()
+    jobs = [(e, i, r) for e in eng for i in range(len(qs)) for r in range(RUNS)]
     def do(j):
         e, i, r = j
         for a in range(3):
             try:
-                t, u = ENGINES[e](qs[i]); return dict(engine=e, q=i, text=t, urls=u, brands=brands_in(t))
+                t, u = eng[e](qs[i]); return dict(engine=e, q=i, text=t, urls=u, brands=brands_in(t))
             except Exception as ex:
                 time.sleep(4 * (a + 1)); err = str(ex)
         return dict(engine=e, q=i, error=err)
