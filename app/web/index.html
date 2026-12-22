@@ -219,7 +219,7 @@ nav a:not(.btn){display:none}.g3,.g2,.stats{grid-template-columns:1fr}h2{font-si
 <form id="auditform" method="post" action="/api/audit">
 <input type="hidden" name="src" id="src">
 <div class="row"><div><label for="brand">Marke</label><input id="brand" name="brand" required placeholder="z. B. Musterbau GmbH"></div>
-<div><label for="url">Website</label><input id="url" name="url" type="url" required placeholder="https://"></div></div>
+<div><label for="url">Website</label><input id="url" name="url" type="text" inputmode="url" autocomplete="url" required placeholder="z. B. musterbau.at"></div></div>
 <div><label for="cat">Branche und Ort</label><input id="cat" name="category" required placeholder="z. B. Photovoltaik, Niederösterreich"><div class="hint">Je genauer, desto passender die Fragen. Beispiel: „Steuerberatung für Ärzte, Wien“.</div></div>
 <div class="row"><div><label for="lang">Sprache der Fragen</label><select id="lang" name="lang"><option>Deutsch</option><option>Englisch</option><option>Niederländisch</option><option>Französisch</option><option>Italienisch</option><option>Spanisch</option><option>Polnisch</option></select></div>
 <div><label for="mail">Geschäftliche E-Mail</label><input id="mail" name="email" type="email" required></div></div>
@@ -249,6 +249,13 @@ nav a:not(.btn){display:none}.g3,.g2,.stats{grid-template-columns:1fr}h2{font-si
 (function(){var q=new URLSearchParams(location.search),v=q.get("utm_source")?q.get("utm_source")+"/"+(q.get("utm_campaign")||""):q.get("src")||(q.get("gclid")?"google-ads":"");
 if(!v&&document.referrer){try{var h=new URL(document.referrer).hostname;if(h.indexOf("nennquote")<0)v="ref:"+h}catch(e){}}
 document.getElementById("src").value=(v||"direkt").slice(0,80)})();
+// Anonymer Trichter (Formular gesehen / begonnen / abgeschickt), ohne Cookies und ohne Personendaten.
+(function(){var f=document.getElementById("auditform");if(!f||!navigator.sendBeacon)return;
+function ev(e){try{navigator.sendBeacon("/api/ev?e="+e+"&s="+encodeURIComponent(document.getElementById("src").value))}catch(x){}}
+var seen=0,start=0;
+if("IntersectionObserver" in window){new IntersectionObserver(function(es,o){if(!seen&&es[0].isIntersecting){seen=1;ev("form_seen");o.disconnect()}}).observe(f)}
+f.addEventListener("focusin",function(){if(!start){start=1;ev("form_start")}});
+f.addEventListener("submit",function(){var u=document.getElementById("url");if(u.value&&!/^https?:\/\//i.test(u.value.trim()))u.value="https://"+u.value.trim();ev("form_submit")})})();
 </script>
 </body>
 </html>
