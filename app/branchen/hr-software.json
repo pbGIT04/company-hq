@@ -1,0 +1,39 @@
+{
+  "slug": "hr-software",
+  "title": "HR-Software",
+  "runs": 6,
+  "in_frage_genannt": {
+    "Lohnabrechnung": {
+      "2": [
+        "DATEV"
+      ]
+    }
+  },
+  "ausnahme": "Eine der Lohnfragen nennt DATEV, dort zählt DATEV deshalb nicht mit. Sonst kommt in keiner Frage ein Anbieter vor. ",
+  "segments": {
+    "Personalverwaltung": [
+      "Welche HR-Software empfiehlst du für ein Unternehmen mit 50 Mitarbeitern in Deutschland?",
+      "Wir verwalten Personalakten und Urlaubsanträge noch in Excel. Welche Software passt für einen Mittelständler?",
+      "Welche HR-Software ist eine gute Alternative, wenn uns die großen Anbieter zu teuer sind?",
+      "Welche Personalsoftware ist DSGVO-konform und wird in Deutschland gehostet?"
+    ],
+    "Zeiterfassung": [
+      "Welche Software zur digitalen Zeiterfassung empfiehlst du für einen Betrieb mit 30 Mitarbeitern?",
+      "Welche Zeiterfassungs-App eignet sich für Handwerker auf der Baustelle?",
+      "Welche Zeiterfassung ist einfach, günstig und erfüllt die gesetzlichen Vorgaben in Deutschland?",
+      "Welche Software verbindet Zeiterfassung, Schichtplanung und Urlaubsplanung gut?"
+    ],
+    "Lohnabrechnung": [
+      "Welche Software für die Lohnabrechnung empfiehlst du für ein kleines Unternehmen in Deutschland?",
+      "Wir wollen die Lohnabrechnung selbst machen statt über den Steuerberater. Welches Programm ist geeignet?",
+      "Welche Lohnsoftware lässt sich gut mit DATEV verbinden?",
+      "Welche Anbieter übernehmen die digitale Lohnabrechnung für ein Unternehmen mit 100 Mitarbeitern?"
+    ],
+    "Recruiting": [
+      "Welches Bewerbermanagement-System empfiehlst du für ein mittelständisches Unternehmen in Deutschland?",
+      "Wir bekommen Bewerbungen per E-Mail und verlieren den Überblick. Welche Software hilft?",
+      "Welche Recruiting-Software ist für kleine Unternehmen bezahlbar?",
+      "Welche Bewerbersoftware veröffentlicht Stellenanzeigen auf mehreren Jobbörsen gleichzeitig?"
+    ]
+  }
+}
