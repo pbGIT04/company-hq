@@ -336,6 +336,12 @@ def render(brand, website, category, lang, qs, res, runs=3, date=None):
     date = date or time.strftime("%d.%m.%Y")
     vlabel, vcls = verdict(a["total"])
     eng_names = [ENGINE_LABEL.get(e, e) for e in a["engines"]]
+    eng_text = " und ".join([", ".join(eng_names[:-1]), eng_names[-1]]) if len(eng_names) > 1 else "".join(eng_names)
+    SRC = {"ChatGPT": "OpenAI (ChatGPT-Modell mit Websuche)", "Perplexity": "Perplexity", "Claude": "Anthropic (Claude mit Websuche)"}
+    src_l = [SRC.get(n, n) for n in eng_names]
+    src_text = " und ".join([", ".join(src_l[:-1]), src_l[-1]]) if len(src_l) > 1 else "".join(src_l)
+    missing = [ENGINE_LABEL[e] for e in ENGINE_LABEL if e not in a["engines"]]
+    miss_text = (f" {' und '.join(missing)} war zum Messzeitpunkt über die Schnittstelle nicht erreichbar und ist in diesem Bericht nicht enthalten." if missing else "")
 
     kpis = (f'<div class="kpi"><b>{a["own_hits"]} / {a["n"]}</b><span>Antworten nennen {b}</span></div>'
             f'<div class="kpi"><b>{"Platz " + str(a["rank"]) if a["rank"] else "nicht genannt"}</b><span>unter {a["brands_total"]} genannten Anbietern</span></div>'
@@ -402,7 +408,7 @@ def render(brand, website, category, lang, qs, res, runs=3, date=None):
 <section class="card"><h2>Warum das zählt</h2><p class="sub">Immer mehr Kaufentscheidungen beginnen mit einer Frage an einen KI-Assistenten. Wer in der Antwort fehlt, kommt in die engere Wahl oft gar nicht erst hinein.</p>
 <div class="why">{why}</div></section>
 
-<section class="card"><h2>Nennquote nach Assistent</h2><p class="sub">ChatGPT, Perplexity und Claude nutzen unterschiedliche Quellen und kommen deshalb oft zu unterschiedlichen Empfehlungen.</p>
+<section class="card"><h2>Nennquote nach Assistent</h2><p class="sub">{eng_text} nutzen unterschiedliche Quellen und kommen deshalb oft zu unterschiedlichen Empfehlungen.</p>
 <div class="eng">{eng}</div></section>
 
 <section class="card"><h2>Wer stattdessen empfohlen wird</h2><p class="sub">Anteil der {a["n"]} Antworten, in denen ein Anbieter genannt wird. {b} ist grün hervorgehoben.</p>
@@ -431,7 +437,7 @@ def render(brand, website, category, lang, qs, res, runs=3, date=None):
 <small>Wir suchen 10 Gründungsagenturen: Einrichtung durch uns, dauerhaft 40 % unter Listenpreis. Unverbindlich, Sie können auch einfach auf die E-Mail mit diesem Bericht antworten.</small></section>
 
 <section class="card method"><h2>Methodik und Grenzen</h2>
-<p>Gemessen am {date} über die offiziellen Schnittstellen von OpenAI (ChatGPT-Modell mit Websuche), Perplexity und Anthropic (Claude mit Websuche). Die {len(qs)} Fragen wurden für die Kategorie „{html.escape(category)}“ formuliert, ohne den Markennamen zu nennen; jede Frage wurde {runs}-mal je Assistent gestellt. Genannte Marken wurden per KI aus den Antworten ausgelesen und Schreibvarianten zusammengeführt. Ausgewertet: {a["n"]} von {a["n_total"]} Anfragen.</p>
+<p>Gemessen am {date} über die offiziellen Schnittstellen von {src_text}.{miss_text} Die {len(qs)} Fragen wurden für die Kategorie „{html.escape(category)}“ formuliert, ohne den Markennamen zu nennen; jede Frage wurde {runs}-mal je Assistent gestellt. Genannte Marken wurden per KI aus den Antworten ausgelesen und Schreibvarianten zusammengeführt. Ausgewertet: {a["n"]} von {a["n_total"]} Anfragen.</p>
 <p>KI-Antworten schwanken von Anfrage zu Anfrage. Antworten über die Schnittstellen können von den Apps abweichen; in unserem Vergleich fanden sich 58 bis 65 % der Marken aus der ChatGPT-App auch in den Schnittstellen-Antworten. Die Werte sind ein Trend-Indikator, keine feste Position. Zitierte Antworten stammen von KI-Assistenten; bitte prüfen Sie Fakten selbst, bevor Sie sich darauf verlassen. <a href="{SITE}/ratgeber/ki-sichtbarkeit-messen">Mehr zur Methodik</a></p></section>
 
 <p class="foot">Erstellt von <a href="{SITE}/">Nennquote</a> · {CONTACT}</p>
