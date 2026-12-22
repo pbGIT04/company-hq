@@ -18,9 +18,10 @@ module.exports = async (req, res) => {
     marketing: !!b.marketing, waitlist: !!b.warteliste, consent: !!b.consent,
     src: clip(b.src, 80).replace(/[^\w.:/-]/g, "") || "direkt",
   };
+  if (d.url && !/^https?:\/\//i.test(d.url)) d.url = "https://" + d.url;
   if (!d.brand || !d.category || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !/^https?:\/\//.test(d.url) || !d.consent)
     return res.status(400).send(page("Angaben unvollständig", "", {
-      tone: "warn", lead: "Bitte füllen Sie alle Pflichtfelder aus, geben Sie die Website mit https:// an und bestätigen Sie die Einwilligung.",
+      tone: "warn", lead: "Bitte füllen Sie alle Pflichtfelder aus, geben Sie die Website an und bestätigen Sie die Einwilligung.",
       actions: '<a class="btn" href="/#audit">Zurück zum Formular</a>',
     }));
 
