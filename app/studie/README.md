@@ -7,3 +7,6 @@
 
 ## Stadtseiten
 `python3 stadtseiten.py <raw.json> <summary.json> ../web/studie` erzeugt je Stadt /studie/ki-agentur-empfehlungen-<stadt> (ohne API-Aufrufe). Nach jeder neuen Studienausgabe neu erzeugen.
+
+## Interne Links
+Nach jedem Neubau einer Seite `python3 app/verlinken.py` ausführen (setzt den Block „Weiterlesen“). Neue Inhaltsseiten dort in `SEITEN` eintragen.

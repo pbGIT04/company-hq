@@ -10,3 +10,6 @@ Neue Branche: beide JSON-Dateien kopieren und anpassen, `texte` in canon.json er
 
 Claude fehlt als dritter Assistent, weil die Anthropic-API den Projektschlüssel aus den Cloud-Sitzungen ablehnt (Stand 22.12.2026).
 Rohdaten: `/mnt/project-files/research/branchen_hr/`.
+
+## Interne Links
+Nach jedem Neubau einer Seite `python3 app/verlinken.py` ausführen (setzt den Block „Weiterlesen“). Neue Inhaltsseiten dort in `SEITEN` eintragen.

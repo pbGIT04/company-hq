@@ -6,3 +6,6 @@ Nach Bestätigung: Audit der eigenen Agentur wie jedes Audit, Antrag in Redis `d
 Freigabe (Claude): Antrag prüfen (Website erreichbar, echte Agentur im DACH-Raum, Leistungen plausibel, kein Spam),
 Eintrag in `agenturen.json` ergänzen, `python3 render.py`, PR. Abgelehnte/erledigte Anträge mit `HDEL dir:applications <email>` entfernen.
 Keine Rangfolge, keine Bewertungen, keine bezahlten Plätze. Löschwunsch per Mail → Eintrag entfernen.
+
+## Interne Links
+Nach jedem Neubau einer Seite `python3 app/verlinken.py` ausführen (setzt den Block „Weiterlesen“). Neue Inhaltsseiten dort in `SEITEN` eintragen.
