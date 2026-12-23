@@ -22,3 +22,6 @@ Status: TODO · DOING · BLOCKED · DONE (nur wenn verifiziert)
 | T-016 | Vergleichsseite GEO-Tools, Stadtseiten, Beispiel-Audit-Seite | Marketing | DONE | T-014 | PR 10/11/12/15 live |
 | T-017 | Partnerliste + Bewerbungsentwürfe | CEO | DOING | – | research/LISTEN_UND_PARTNER.md; Partnerprogramm erst ab 3 Piloten; GEO-Agenturverzeichnis /geo-agenturen gebaut 22.12. (PR 17), Anträge in Redis dir:applications, Freigabe per app/verzeichnis |
 | T-018 | Formular-Trichter messen, Hürden senken | CTO | DONE | – | PR 16 live 22.12. (stats:ev:*) |
+| T-019 | KI-Branchenreport HR-Software testen | CEO | DOING | Paul (Preisfreigabe) | Kurzfassung live 22.12. (PR 19); ab 12.01. stats:requests und stats:ev:* nach studie-hr-software prüfen; Abbruch < 3 Vormerkungen mit sichtbarem Preis bis 28.02.; product/branchenreport/ENTSCHEIDUNG.md |
+| T-020 | Interne Verlinkung der Inhaltsseiten (PR 20) | CTO | DONE | – | live geprüft 23.12.; app/verlinken.py nach jedem Seiten-Neubau ausführen |
+| T-021 | Claude-Messung wiederherstellen (GitHub Actions) oder Texte anpassen | CTO | TODO | – | vor Ads-Neustart 07.01.; API 403 aus Cloud-Sitzungen, geprüft 23.12. |
