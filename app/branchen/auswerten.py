@@ -120,7 +120,22 @@ def report(s, notes):
     return "\n".join(o)
 
 
-def page(s, notes):
+def offer(s, preis):
+    """Unverbindliche Vormerkung per E-Mail. Kein Verkauf: Preis und Hinweis nur nach Freigabe durch Paul ändern."""
+    if not preis:
+        return ""
+    q = urllib.parse.quote
+    subject = f"Vormerkung KI-Branchenreport {s['title']}"
+    body = (f"Guten Tag,\r\n\r\nbitte merken Sie uns unverbindlich für den vollständigen KI-Branchenreport {s['title']} vor ({preis} € netto).\r\n\r\n"
+            "Unternehmen:\r\nProdukt:\r\n")
+    return (f'<div class="cta" id="vollreport"><h2>Der vollständige Report: {preis}&nbsp;€ netto</h2>'
+            f'<p>Bis zu 15 Anbieter je Segment mit Schwankungsbereich, die Ergebnisse zu allen {sum(len(g["questions"]) for g in s["segments"])} Fragen, die meistzitierten Websites und die Liste aller {s["vendors"]} genannten Anbieter. 12 Seiten als PDF.</p>'
+            '<p>Der Report ist noch nicht im Verkauf. Die Vormerkung ist unverbindlich und kostet nichts. Wir melden uns per E-Mail, sobald er erhältlich ist.</p>'
+            f'<a class="btn" href="mailto:kontakt@nennquote.com?subject={q(subject)}&amp;body={q(body)}">Per E-Mail vormerken</a>'
+            '<p class="meta" style="margin:14px 0 0">Oder direkt an kontakt@nennquote.com schreiben. Ihre Angaben nutzen wir nur für diese Vormerkung.</p></div>\n')
+
+
+def page(s, notes, preis=None):
     url = f"https://www.nennquote.com/studie/ki-empfehlungen-{s['slug']}"
     d = ".".join(reversed(s["measured"].split("-")))
     title = f"Welche {s['title']} empfiehlt ChatGPT? KI-Studie {s['measured'][:4]}"
@@ -155,7 +170,7 @@ def page(s, notes):
 <p class="meta">Stand: {d} · Messung über offizielle Schnittstellen mit Websuche · keine Bewertung der Qualität</p>
 <h2>Die wichtigsten Ergebnisse</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in notes["findings"])}</ul>
 {segs}
-<div class="cta"><h2>Wie oft nennt die KI Ihr Produkt?</h2><p>Wir messen Ihre Marke mit 10 passenden Kundenfragen, inklusive Wettbewerbern und Quellen. Kostenlos.</p><a class="btn" href="/?src=studie-{s['slug']}#audit">Gratis-Audit anfordern</a></div>
+{offer(s, preis)}<div class="cta"><h2>Wie oft nennt die KI Ihr Produkt?</h2><p>Wir messen Ihre Marke mit 10 passenden Kundenfragen, inklusive Wettbewerbern und Quellen. Kostenlos.</p><a class="btn" href="/?src=studie-{s['slug']}#audit">Gratis-Audit anfordern</a></div>
 <h2>Methodik</h2><p>{e(METHOD.format(runs=s["runs"], ausnahme=s["ausnahme"]))} Ausgewertet: {s["answers"]} von {s["queries"]} Abfragen.</p><p>{e(LIMITS)}</p><ul>{qs}</ul>
 <h2>Häufige Fragen</h2>{"".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)}
 </article>
@@ -167,8 +182,10 @@ def page(s, notes):
 if __name__ == "__main__":
     raw_p, canon_p, sum_p, rep_p, page_p = sys.argv[1:6]
     c = json.load(open(canon_p))
-    s = analyse(json.load(open(raw_p)), c["names"])
+    cfg = json.load(open(canon_p.replace(".canon.json", ".json")))
+    raw = json.load(open(raw_p))
+    s = analyse(raw, c["names"])
     json.dump(s, open(sum_p, "w"), ensure_ascii=False, indent=1)
     open(rep_p, "w").write(report(s, c["texte"]))
-    open(page_p, "w").write(page(s, c["texte"]))
+    open(page_p, "w").write(page(s, c["texte"], cfg.get("preis_netto")))
     print("ok", s["answers"], "Antworten,", s["vendors"], "Anbieter")

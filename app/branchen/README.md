@@ -4,6 +4,7 @@ Zweites Angebot neben den Agentur-Reports: je Branche ein Report darüber, welch
 
 1. `python3 messen.py hr-software.json <raw.json>`: 16 Fragen × 2 Assistenten × 6 Läufe. Bei Fehlern oder Abbruch einfach erneut starten.
 2. `python3 auswerten.py <raw.json> hr-software.canon.json <summary.json> <report.html> ../web/studie/ki-empfehlungen-hr-software.html`. Bricht ab, solange gefundene Namen in `canon.json` fehlen. Die Zuordnung wird von Hand geprüft, `null` heißt „kein Anbieter“.
+   Danach `python3 ../verlinken.py`, sonst fehlt der Block „Weiterlesen“. `preis_netto` in der Branchendatei blendet die unverbindliche Vormerkung ein; Preisänderungen gibt Paul frei.
 3. `report.html` im Browser als PDF drucken (A4, Hintergrundgrafiken an).
 
 Neue Branche: beide JSON-Dateien kopieren und anpassen, `texte` in canon.json erst nach der Auswertung schreiben. Die Einleitung in `page()` nennt HR-Themen und muss dann ebenfalls angepasst werden. Seite danach in sitemap.xml und llms.txt eintragen.
