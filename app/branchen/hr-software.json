@@ -1,6 +1,7 @@
 {
   "slug": "hr-software",
   "title": "HR-Software",
+  "preis_netto": 290,
   "runs": 6,
   "in_frage_genannt": {
     "Lohnabrechnung": {
