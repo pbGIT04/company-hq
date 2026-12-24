@@ -116,7 +116,7 @@ def city_page(c, rs, s, allc):
 <ul>{doms}</ul>
 <p>Wer in {e(city)} von KI-Assistenten genannt werden will, sollte auf diesen Seiten gut vertreten sein. Die Liste ist zugleich ein Arbeitsplan für Agenturen, die GEO (Generative Engine Optimization) für Kunden anbieten.</p>
 
-<div class="cta"><h2>Wie oft nennt die KI Ihre Agentur, oder Ihre Kunden?</h2><p>Dieselbe Messung für eine Marke Ihrer Wahl: 10 Kundenfragen, 3 Assistenten, mehrere Läufe, mit Wettbewerbern und zitierten Quellen. Kostenlos und unverbindlich.</p><a class="btn" href="/?src={src}#audit">Gratis-Audit anfordern</a> <a href="/beispiel-audit" style="margin-left:14px">Beispiel-Report ansehen</a></div>
+<div class="cta"><h2>Wie oft nennt die KI Ihre Agentur, oder Ihre Kunden?</h2><p>Eine solche Messung für eine Marke Ihrer Wahl: 10 Kundenfragen an ChatGPT und Perplexity, mehrere Läufe, mit Wettbewerbern und zitierten Quellen. Kostenlos und unverbindlich.</p><a class="btn" href="/?src={src}#audit">Gratis-Audit anfordern</a> <a href="/beispiel-audit" style="margin-left:14px">Beispiel-Report ansehen</a></div>
 
 <h2>Alle genannten Agenturen in {e(city)}</h2>
 <p>Ihre Agentur fehlt oder soll öfter genannt werden? <a href="/geo-agenturen#eintragen">Kostenlos ins Verzeichnis der GEO-Agenturen eintragen</a> und ein KI-Audit der eigenen Agentur erhalten.</p>

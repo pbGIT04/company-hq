@@ -1,6 +1,6 @@
 # Nennquote
 
-> Nennquote misst für Marketing- und SEO-Agenturen, wie häufig KI-Assistenten (ChatGPT, Perplexity, Claude) die Marken ihrer Kunden nennen, in deutscher und anderen EU-Sprachen, mit White-label-Reports. Messung über offizielle APIs, mehrere Läufe pro Frage, Ergebnisse als Häufigkeit (Trend-Indikator, kein Ranking).
+> Nennquote misst für Marketing- und SEO-Agenturen, wie häufig KI-Assistenten (ChatGPT, Perplexity) die Marken ihrer Kunden nennen, in deutscher und anderen EU-Sprachen, mit White-label-Reports. Messung über offizielle APIs, mehrere Läufe pro Frage, Ergebnisse als Häufigkeit (Trend-Indikator, kein Ranking).
 
 - Anbieter: Nennquote, Wien, Österreich. Kontakt: kontakt@nennquote.com
 - Status: Warteliste für Gründungsagenturen, kostenloses KI-Sichtbarkeits-Audit für eine Marke

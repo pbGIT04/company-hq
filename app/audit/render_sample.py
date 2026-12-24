@@ -26,7 +26,7 @@ if __name__ == "__main__":
     d = anon(json.load(open(src)))
     page = report.render(ALIAS, "https://" + DOMAIN, "Buchhaltungssoftware für Selbständige, Deutschland", "Deutsch",
                          d["questions"], d["results"], date="14.12.2026")
-    page = page.replace('<div class="wrap">', '<div class="wrap"><div style="background:#fff4d6;color:#5c4400;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14.5px"><b>Beispiel-Report</b> aus echten Messdaten (14.12.2026). Der Name der ausgewerteten Marke wurde durch „Beispielmarke“ ersetzt. <a href="/#audit" style="color:#5c4400">Eigenes Gratis-Audit anfordern</a></div>', 1)
+    page = page.replace('<div class="wrap">', '<div class="wrap"><div style="background:#fff4d6;color:#5c4400;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14.5px"><b>Beispiel-Report</b> aus echten Messdaten (14.12.2026). Der Name der ausgewerteten Marke wurde durch „Beispielmarke“ ersetzt. Dieses Beispiel enthält zusätzlich Claude, aktuelle Gratis-Audits messen ChatGPT und Perplexity. <a href="/#audit" style="color:#5c4400">Eigenes Gratis-Audit anfordern</a></div>', 1)
     page = page.replace('<meta name="robots" content="noindex">', '<link rel="canonical" href="https://www.nennquote.com/beispiel-audit">')
     open(out, "w").write(page)
     print("ok", out)

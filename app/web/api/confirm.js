@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
   return res.status(200).send(page("Bestätigt: Ihr Audit läuft", `
 <div class="time">${ICONS.clock}<span><strong>Meist in wenigen Stunden in Ihrem Postfach</strong>, in der Regel innerhalb von 24 Stunden. Sie müssen nichts weiter tun und können diese Seite schließen.</span></div>
 <div class="box"><h2>Das steht in Ihrem Audit</h2><ul>
-<li><span><strong>Nennquote</strong>: wie oft ChatGPT, Perplexity und Claude ${esc(d.brand)} bei 10 typischen Kundenfragen nennen</span></li>
+<li><span><strong>Nennquote</strong>: wie oft ChatGPT und Perplexity ${esc(d.brand)} bei 10 typischen Kundenfragen nennen</span></li>
 <li><span><strong>Wettbewerber</strong>, die die Assistenten stattdessen empfehlen</span></li>
 <li><span><strong>Ergebnis je Kundenfrage</strong>: wo die Marke fehlt und wo sie gewinnt</span></li>
 <li><span><strong>Zitierte Quellen</strong>: welche Websites die Assistenten heranziehen und ob die eigene dabei ist</span></li>
