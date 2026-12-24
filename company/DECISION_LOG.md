@@ -39,4 +39,4 @@ Format: ID · Datum · Entscheidung · Begründung · Alternativen · Stufe · r
 
 ## 2026-12-22 – Zweite Einnahmequelle: KI-Branchenreports
 - Entscheidung (Stufe 0): Branchenreports aus den eigenen KI-Messungen, erster Test HR-Software. Verworfen: Apify-Marktplatz, E-Rechnungs-Konverter, E-Books. Begründung, Abbruchkriterium und Quellen: product/branchenreport/ENTSCHEIDUNG.md.
-- Offen (Stufe 2, Paul): Preis 290 € netto auf der Studienseite zeigen.
+- Preis 290 € netto und unverbindliche Vormerkung per E-Mail: Paul hat am 23.12. zugestimmt, live seit 23.12.
