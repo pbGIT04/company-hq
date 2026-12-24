@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
     html: `<p style="margin:0 0 14px">Guten Tag,</p>
 <p style="margin:0 0 14px">Sie haben auf nennquote.com ein kostenloses KI-Sichtbarkeits-Audit für <b>${esc(d.brand)}</b> angefordert. Bitte bestätigen Sie Ihre E-Mail-Adresse, dann startet die Messung:</p>
 ${button(link, "Audit bestätigen")}
-<p style="margin:0 0 14px;font-size:14.5px;color:#36424e">Danach stellen wir 10 typische Kundenfragen mehrfach an ChatGPT, Perplexity und Claude. Den Bericht erhalten Sie meist innerhalb weniger Stunden, in der Regel innerhalb von 24 Stunden.</p>
+<p style="margin:0 0 14px;font-size:14.5px;color:#36424e">Danach stellen wir 10 typische Kundenfragen mehrfach an ChatGPT und Perplexity. Den Bericht erhalten Sie meist innerhalb weniger Stunden, in der Regel innerhalb von 24 Stunden.</p>
 <p style="margin:0 0 14px;font-size:13px;color:#5b6875">Der Link gilt 48 Stunden: <a href="${link}" style="color:#5b6875">${link}</a><br>Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.</p>
 <p style="margin:0">Viele Grüße<br>Nennquote</p>`,
     text: `Guten Tag,
@@ -61,7 +61,7 @@ Sie haben auf nennquote.com ein kostenloses KI-Sichtbarkeits-Audit für ${d.bran
 
 ${link}
 
-Danach stellen wir 10 typische Kundenfragen mehrfach an ChatGPT, Perplexity und Claude. Den Bericht erhalten Sie meist innerhalb weniger Stunden, in der Regel innerhalb von 24 Stunden.
+Danach stellen wir 10 typische Kundenfragen mehrfach an ChatGPT und Perplexity. Den Bericht erhalten Sie meist innerhalb weniger Stunden, in der Regel innerhalb von 24 Stunden.
 
 Der Link gilt 48 Stunden. Wenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail; Ihre Angaben werden dann automatisch gelöscht.
 
@@ -75,7 +75,7 @@ Nennquote
 <li><span>Keine E-Mail da? Sehen Sie bitte im <strong>Spam- oder Werbung-Ordner</strong> nach. Absender ist „Nennquote“.</span></li>
 <li><span>Der Link gilt 48 Stunden. Ohne Bestätigung löschen wir Ihre Angaben automatisch.</span></li>
 </ul></div>
-<div class="time">${ICONS.clock}<span><strong>Danach dauert es meist nur wenige Stunden.</strong> Für <strong>${esc(d.brand)}</strong> stellen wir 10 Kundenfragen mehrfach an ChatGPT, Perplexity und Claude. Den Bericht schicken wir in der Regel innerhalb von 24 Stunden.</span></div>`, {
+<div class="time">${ICONS.clock}<span><strong>Danach dauert es meist nur wenige Stunden.</strong> Für <strong>${esc(d.brand)}</strong> stellen wir 10 Kundenfragen mehrfach an ChatGPT und Perplexity. Den Bericht schicken wir in der Regel innerhalb von 24 Stunden.</span></div>`, {
     icon: "mail", pulse: true, step: 1,
     lead: `Wir haben eine Bestätigungs-E-Mail an <strong>${esc(d.email)}</strong> geschickt. Ein Klick darauf, und Ihr Audit startet.`,
     actions: '<a class="btn sec" href="/">Zur Startseite</a>',
