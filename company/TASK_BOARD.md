@@ -26,3 +26,4 @@ Status: TODO · DOING · BLOCKED · DONE (nur wenn verifiziert)
 | T-020 | Interne Verlinkung der Inhaltsseiten (PR 20) | CTO | DONE | – | live geprüft 23.12.; app/verlinken.py nach jedem Seiten-Neubau ausführen |
 | T-021 | Audit-Zusagen an tatsächliche Messung anpassen | CTO | DONE | – | PR 22 live geprüft 24.12.; Anzeige in Google Ads ändert Paul am 07.01. (Schritt 4 im Ads-Plan); kommt die Anthropic-API zurück, Texte wieder ergänzen |
 | T-022 | Anfrageweg live testen (Formulare, Bestätigung, Warteschlange) | CTO | DONE | – | 25.12. ohne Fehler; Testadresse delivered@resend.dev mit ?src=selbsttest, danach Testeinträge in Redis löschen; vor dem Ads-Neustart 07.01. wiederholen, falls Formular oder api/ geändert wurde |
+| T-023 | Prüfen, ob Google unsere Seiten aufgenommen hat | CEO | BLOCKED | Paul | Technisch erreichbar (28.12.), in unserer Websuche 0 Treffer; Search-Console-Screenshot nötig (Bündel F). Bis dahin keine neuen Inhaltsseiten |

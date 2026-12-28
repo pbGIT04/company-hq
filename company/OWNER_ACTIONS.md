@@ -90,6 +90,13 @@ Die Seite ist live, hat aber 0 echte Anfragen, weil noch kein Kanal Besucher bri
 
 **ACTION REQUIRED – E3: Eintrag bei SaaSHub** (ca. 5 Min., 0 €) – saashub.com → „Submit a product“ → gleiche Texte; als Alternativen Peec AI, Otterly.AI, Profound angeben.
 
+## Bündel F – Search Console (28.12.2026, ca. 5 Min., 0 €)
+
+**ACTION REQUIRED – F1: Indexierung prüfen und beantragen** – Warum: Unsere Websuche findet keine Seite von nennquote.com; nur die Search Console zeigt, ob Google sie aufgenommen hat.
+1. https://search.google.com/search-console/index?resource_id=sc-domain:nennquote.com öffnen, Screenshot in den Thread „Täglicher Arbeitstermin“ vom 28.12. schicken.
+2. Oben im Suchfeld nacheinander einfügen, Enter, dann „Indexierung beantragen“ (nur wenn dort „URL ist nicht auf Google“ steht): https://www.nennquote.com/ · https://www.nennquote.com/ratgeber/geo-tools-vergleich · https://www.nennquote.com/studie/ki-empfehlungen-hr-software · https://www.nennquote.com/geo-agenturen
+- Danach: Claude wertet den Bericht aus und behebt gemeldete Ursachen.
+
 ## Danach – laufend (15–30 Min./Woche)
 Wochenreport lesen, gebündelte Freigaben erteilen.
 
