@@ -1,6 +1,6 @@
 # CURRENT_STATE
 
-Zuletzt aktualisiert: 2026-12-28 08:25 Wien · von: Täglicher Arbeitstermin (AU-007)
+Zuletzt aktualisiert: 2026-12-29 08:20 Wien · von: Täglicher Arbeitstermin (AU-007)
 
 ## Phase
 **Nennquote ist live** (www.nennquote.com seit 14.12.): Warteliste + kostenloses KI-Sichtbarkeits-Audit, nichts wird verkauft. Jetzt: **Nachfrage erzeugen** ohne Kaltakquise (GROWTH_PLAN.md). Zweites Standbein im Test: KI-Branchenreports (T-019). Gewerbe/Stripe erst bei 5 bis 10 ernsthaften Agenturen.
@@ -10,7 +10,7 @@ Zuletzt aktualisiert: 2026-12-28 08:25 Wien · von: Täglicher Arbeitstermin (AU
 |---|---|
 | Umsatz gesamt | 0 € |
 | Zahlende Kunden | 0 |
-| Echte Audit-Anfragen / Warteliste / Verzeichnis-Anträge | 0 / 0 / 0 (Redis, 28.12.) |
+| Echte Audit-Anfragen / Warteliste / Verzeichnis-Anträge | 0 / 0 / 0 (Redis, 29.12.) |
 | Formular gesehen (Zähler seit 22.12.) | 0 echte; der eine Eintrag vom 23.12. „direkt“ ist ein eigener Test |
 
 ## Engpass
@@ -25,6 +25,7 @@ Besucher, nicht das Formular: Formular, Zähler und Seiten funktionieren (25.12.
 - 25.12.: Live-Selbsttest bestanden (T-022): Hauptformular, Bestätigung, Audit-Warteschlange, Wartelisten-Button; Verzeichnis-Formular bis zum Absenden. Alle 18 Seiten der Sitemap erreichbar, nicht für Google gesperrt, keine toten internen Links. Testdaten entfernt. Nicht getestet: Ankunft der Mail in einem echten Postfach, Audit-Erstellung.
 
 - 28.12.: Auffindbarkeit geprüft (T-023): Startseite, HR-Studie und Tool-Vergleich antworten auf die Kennungen von Google, Bing, ChatGPT-Suche und Perplexity mit 200. Unsere Websuche findet trotzdem keine einzige Seite von nennquote.com. Ob Google sie aufgenommen hat, ist damit nicht bewiesen, das zeigt nur die Search Console.
+- 29.12.: Technische Suchmaschinen-Prüfung ohne Fehler: alle 18 Sitemap-Seiten antworten mit 200, 16 Inhaltsseiten mit passender Canonical-Adresse, eigenem Titel und einer H1; Weiterleitungen (ohne www, http, .html) führen zur richtigen Adresse. Nichts geändert, weil nichts zu beheben war. Weitere Schritte hängen am Search-Console-Screenshot.
 
 ## Wartet auf Paul
 - Search Console: Screenshot „Seiten“ + Indexierung für 4 Seiten beantragen (OWNER_ACTIONS Bündel F, 28.12.)
